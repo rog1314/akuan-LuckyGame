@@ -133,6 +133,15 @@
       box-shadow: 0 0 10px rgba(248, 113, 113, 0.9);
     }
 
+    .top-right-actions {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .top-right-actions > * + * {
+      margin-left: 8px;
+    }
+
     .icon-btn {
       display: inline-flex;
       align-items: center;
@@ -148,6 +157,28 @@
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn.gold-pill {
+      background: linear-gradient(135deg, rgba(223, 179, 101, 0.28), rgba(158, 27, 31, 0.52));
+      border-color: var(--gold);
+      color: #fff6dc;
+      font-weight: 700;
+    }
+
+    .icon-btn.gold-pill .pill-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      margin-left: 5px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: #2b100f;
+      font-size: 11px;
+      font-weight: 900;
     }
 
     .icon-btn:hover {
@@ -535,11 +566,198 @@
     }
 
     .form-footer-note {
-      margin-top: 12px;
+      margin-top: 10px;
       text-align: center;
       font-size: 11px;
       color: rgba(252, 245, 231, 0.5);
-      line-height: 1.5;
+      line-height: 1.45;
+    }
+
+    /* Compact inline personal wins strip on Step 1 (keeps 1-screen mobile fit) */
+    .my-wins-strip {
+      display: none;
+      margin-top: 12px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(223, 179, 101, 0.16), rgba(6, 199, 85, 0.12));
+      border: 1px solid rgba(223, 179, 101, 0.42);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .my-wins-strip.show {
+      display: flex;
+    }
+
+    .my-wins-strip-info {
+      min-width: 0;
+      flex: 1;
+      padding-right: 8px;
+    }
+
+    .my-wins-strip-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .my-wins-strip-sub {
+      font-size: 11px;
+      color: var(--cream-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .my-wins-strip-actions {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .my-wins-strip-actions > * + * {
+      margin-left: 6px;
+    }
+
+    .mini-line-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #07d45c, #05b44d);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .mini-list-btn {
+      padding: 6px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Ended / Not-started campaign screen */
+    .status-card {
+      text-align: center;
+      padding: 32px 24px 28px;
+    }
+
+    .status-emblem {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(223, 179, 101, 0.14);
+      border: 1.5px solid rgba(223, 179, 101, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+    }
+
+    .status-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .status-period-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(18, 7, 8, 0.65);
+      border: 1px solid rgba(223, 179, 101, 0.35);
+      color: var(--gold-light);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .status-desc {
+      font-size: 13.5px;
+      color: var(--cream-muted);
+      line-height: 1.7;
+    }
+
+    /* My Wins Modal list */
+    .wins-list {
+      max-height: 52dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      text-align: left;
+      margin: 12px 0 16px;
+    }
+
+    .win-row-card {
+      background: rgba(18, 7, 8, 0.62);
+      border: 1px solid rgba(223, 179, 101, 0.28);
+      border-radius: 13px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .win-row-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .win-row-info {
+      min-width: 0;
+      flex: 1;
+      padding-right: 10px;
+    }
+
+    .win-row-prize {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+    }
+
+    .win-row-meta {
+      font-size: 11.5px;
+      color: var(--cream-muted);
+      line-height: 1.45;
+    }
+
+    .win-row-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #07d45c, #05a847);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(6, 199, 85, 0.3);
+    }
+
+    .win-row-nolink {
+      font-size: 11.5px;
+      color: rgba(252, 245, 231, 0.45);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .inline-alert {
@@ -1103,10 +1321,10 @@
     }
 
     @media (max-width: 440px) {
-      .icon-btn span {
+      #soundToggleBtn span {
         display: none;
       }
-      .icon-btn {
+      #soundToggleBtn {
         padding: 7px 9px;
       }
     }
@@ -1117,24 +1335,30 @@
   <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-  <!-- Top Utility Bar: Pure Status Color Dot (no text) + Sound Toggle -->
+  <!-- Top Utility Bar: Pure Status Color Dot + My Wins + Sound Toggle -->
   <div class="top-bar">
     <div class="status-dot-wrap" id="connDotWrap" title="連線狀態">
       <span class="conn-dot" id="connDot"></span>
     </div>
-    <button type="button" class="icon-btn" id="soundToggleBtn" title="切換音效">
-      <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-      </svg>
-      <svg id="soundOffIcon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <line x1="23" y1="9" x2="17" y2="15"></line>
-        <line x1="17" y1="9" x2="23" y2="15"></line>
-      </svg>
-      <span id="soundLabel">音效開啟</span>
-    </button>
+    <div class="top-right-actions">
+      <button type="button" class="icon-btn gold-pill" id="myWinsTopBtn" style="display:none;" title="查看我的中獎紀錄">
+        <span>我的獎項</span>
+        <span class="pill-count" id="myWinsCountBadge">0</span>
+      </button>
+      <button type="button" class="icon-btn" id="soundToggleBtn" title="切換音效">
+        <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="soundOffIcon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span id="soundLabel">音效開啟</span>
+      </button>
+    </div>
   </div>
 
   <main class="app-shell">
@@ -1146,7 +1370,7 @@
     </header>
 
     <!-- Step Indicator -->
-    <nav class="step-indicator" aria-label="抽獎步驟">
+    <nav class="step-indicator" id="stepIndicator" aria-label="抽獎步驟">
       <div class="step-pill active" id="stepInd1">
         <span class="step-num">1</span>
         <span>登錄發票</span>
@@ -1243,9 +1467,44 @@
           </button>
         </form>
 
+        <!-- Compact Winning History Strip (shown when customer has won prizes) -->
+        <div class="my-wins-strip" id="myWinsStrip">
+          <div class="my-wins-strip-info">
+            <div class="my-wins-strip-title" id="myWinsStripTitle">您已獲得 1 項好禮</div>
+            <div class="my-wins-strip-sub" id="myWinsStripSub">最新：100元折價券</div>
+          </div>
+          <div class="my-wins-strip-actions">
+            <a id="stripLineLink" class="mini-line-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">LINE 領取</a>
+            <button type="button" class="mini-list-btn" id="openMyWinsBtn">紀錄</button>
+          </div>
+        </div>
+
         <p class="form-footer-note">
           折價券限阿官國際餐飲集團旗下門市消費使用，詳情依門市公告為準。
         </p>
+      </div>
+    </section>
+
+    <!-- CAMPAIGN ENDED / NOT STARTED SCREEN -->
+    <section class="screen" id="statusScreen">
+      <div class="luxury-card status-card">
+        <div class="status-emblem" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <h2 class="status-title" id="statusScreenTitle">本活動已結束</h2>
+        <div class="status-period-pill" id="statusPeriodPill" style="display:none;"></div>
+        <p class="status-desc" id="statusScreenDesc">
+          感謝各位貴賓熱情參與阿官國際餐飲集團抽獎活動！<br />
+          敬請持續關注官方 LINE 帳號，期待下次好禮活動再相見。
+        </p>
+        <div id="statusWinsActionWrap" style="margin-top:18px; display:none;">
+          <button type="button" class="btn-primary btn-gold" id="statusOpenWinsBtn">
+            <span>查看我的中獎紀錄與 LINE 優惠券</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1355,8 +1614,24 @@
           </svg>
           <span>前往 LINE 領取優惠券</span>
         </a>
-        <button type="button" class="btn-secondary" id="nextCustomerBtn">
-          <span>下一位貴賓抽獎</span>
+        <button type="button" class="btn-secondary" id="closeResultBtn">
+          <span>關閉視窗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MY WINS HISTORY MODAL -->
+  <div class="modal-backdrop" id="myWinsModal" role="dialog" aria-modal="true" aria-labelledby="myWinsModalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeMyWinsModal" aria-label="關閉">×</button>
+      <div class="result-badge">個人中獎紀錄</div>
+      <h2 class="result-title" id="myWinsModalTitle" style="font-size:22px;">我的得獎好禮</h2>
+      <p class="result-desc" id="myWinsModalSub" style="margin-bottom:8px;">點擊右側綠色按鈕可直接開啟 LINE 優惠券頁面領取。</p>
+      <div class="wins-list" id="myWinsList"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="closeMyWinsBtn">
+          <span>關閉視窗</span>
         </button>
       </div>
     </div>
@@ -1372,6 +1647,8 @@
        * Google Apps Script 部署網址（已套用您的正式網址）
        * =========================================================== */
       const GAS_API_URL = "https://script.google.com/macros/s/AKfycbz0P6bSovkwpR76zMBYxahmNgMFj8yoZUR2-btYnxQNKUiQ2NplL3lvLXoOnnh0KQAf/exec";
+      const STORAGE_SAVED_PHONE_KEY = "akuan_saved_phone_v1";
+      const STORAGE_CACHED_WINS_KEY = "akuan_cached_wins_v1";
 
       const FALLBACK_PRIZES = [
         { id: "p100", label: "100元折價券", amount: 100, isWin: true,  wheelSlots: 1 },
@@ -1390,6 +1667,10 @@
       var state = {
         prizes: FALLBACK_PRIZES.slice(),
         wheelSegments: [],
+        campaignStatus: "active",
+        startDate: "",
+        endDate: "",
+        myWins: [],
         currentInvoice: "",
         currentPhone: "",
         currentRecord: null,
@@ -1406,11 +1687,31 @@
 
       var connDot = $("connDot");
       var connDotWrap = $("connDotWrap");
+      var myWinsTopBtn = $("myWinsTopBtn");
+      var myWinsCountBadge = $("myWinsCountBadge");
+      var stepIndicator = $("stepIndicator");
       var entryScreen = $("entryScreen");
       var wheelScreen = $("wheelScreen");
+      var statusScreen = $("statusScreen");
+      var statusScreenTitle = $("statusScreenTitle");
+      var statusPeriodPill = $("statusPeriodPill");
+      var statusScreenDesc = $("statusScreenDesc");
+      var statusWinsActionWrap = $("statusWinsActionWrap");
+      var statusOpenWinsBtn = $("statusOpenWinsBtn");
       var stepInd1 = $("stepInd1");
       var stepInd2 = $("stepInd2");
       var stepInd3 = $("stepInd3");
+
+      var myWinsStrip = $("myWinsStrip");
+      var myWinsStripTitle = $("myWinsStripTitle");
+      var myWinsStripSub = $("myWinsStripSub");
+      var stripLineLink = $("stripLineLink");
+      var openMyWinsBtn = $("openMyWinsBtn");
+      var myWinsModal = $("myWinsModal");
+      var closeMyWinsModal = $("closeMyWinsModal");
+      var closeMyWinsBtn = $("closeMyWinsBtn");
+      var myWinsModalSub = $("myWinsModalSub");
+      var myWinsList = $("myWinsList");
 
       var prizeLegendList = $("prizeLegendList");
       var entryForm = $("entryForm");
@@ -1445,7 +1746,7 @@
       var couponCode = $("couponCode");
       var thanksBox = $("thanksBox");
       var claimLineBtn = $("claimLineBtn");
-      var nextCustomerBtn = $("nextCustomerBtn");
+      var closeResultBtn = $("closeResultBtn");
 
       var soundToggleBtn = $("soundToggleBtn");
       var soundOnIcon = $("soundOnIcon");
@@ -1510,14 +1811,61 @@
         });
       }
 
+      function applyCampaignStatusView(status, startDate, endDate) {
+        state.campaignStatus = status || "active";
+        state.startDate = startDate || "";
+        state.endDate = endDate || "";
+
+        if (state.campaignStatus === "ended" || state.campaignStatus === "not_started") {
+          stepIndicator.style.display = "none";
+          entryScreen.classList.remove("active");
+          wheelScreen.classList.remove("active");
+          statusScreen.classList.add("active");
+
+          var periodStr = "";
+          if (state.startDate && state.endDate) {
+            periodStr = "活動期間：" + state.startDate.replace(/-/g, "/") + " ～ " + state.endDate.replace(/-/g, "/");
+          } else if (state.endDate) {
+            periodStr = "活動截止日：" + state.endDate.replace(/-/g, "/");
+          } else if (state.startDate) {
+            periodStr = "活動開始日：" + state.startDate.replace(/-/g, "/");
+          }
+
+          if (periodStr) {
+            statusPeriodPill.textContent = periodStr;
+            statusPeriodPill.style.display = "inline-block";
+          } else {
+            statusPeriodPill.style.display = "none";
+          }
+
+          if (state.campaignStatus === "not_started") {
+            statusScreenTitle.textContent = "本活動尚未開始";
+            statusScreenDesc.innerHTML = "阿官國際餐飲集團抽獎活動即將開跑！<br />歡迎於活動期間蒞臨消費，登錄發票抽好禮。";
+          } else {
+            statusScreenTitle.textContent = "本活動已結束";
+            statusScreenDesc.innerHTML = "感謝各位貴賓熱情參與阿官國際餐飲集團抽獎活動！<br />敬請持續關注官方 LINE 帳號，期待下次好禮活動再相見。";
+          }
+          renderMyWinsUI();
+        } else {
+          stepIndicator.style.display = "inline-flex";
+          statusScreen.classList.remove("active");
+          if (!wheelScreen.classList.contains("active")) {
+            entryScreen.classList.add("active");
+          }
+        }
+      }
+
       async function syncPublicConfig() {
         setConnStatus("connecting");
         try {
           var res = await callGasApi({ action: "getConfig" });
-          if (res && res.ok && Array.isArray(res.prizes) && res.prizes.length > 0) {
-            state.prizes = res.prizes;
+          if (res && res.ok) {
+            if (Array.isArray(res.prizes) && res.prizes.length > 0) {
+              state.prizes = res.prizes;
+            }
             setConnStatus("connected");
             rebuildWheelConfig();
+            applyCampaignStatusView(res.campaignStatus, res.startDate, res.endDate);
           } else {
             setConnStatus("error");
           }
@@ -1525,6 +1873,131 @@
           setConnStatus("error");
         }
       }
+
+      /* ===========================================================
+       * 1B. SAVED PHONE & PERSONAL WINNING RECORDS
+       * =========================================================== */
+      function getSavedPhone() {
+        try { return formatPhone(localStorage.getItem(STORAGE_SAVED_PHONE_KEY) || ""); }
+        catch (e) { return ""; }
+      }
+
+      function savePhoneToBrowser(phoneStr) {
+        var formatted = formatPhone(phoneStr);
+        if (!validatePhone(formatted)) return;
+        try { localStorage.setItem(STORAGE_SAVED_PHONE_KEY, formatted); } catch (e) { /* ignore */ }
+      }
+
+      function loadCachedWinsForPhone(phoneStr) {
+        try {
+          var raw = localStorage.getItem(STORAGE_CACHED_WINS_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.phone === phoneStr && Array.isArray(parsed.wins)) {
+            return parsed.wins;
+          }
+        } catch (e) { /* ignore */ }
+        return [];
+      }
+
+      function saveCachedWinsForPhone(phoneStr, wins) {
+        try {
+          localStorage.setItem(STORAGE_CACHED_WINS_KEY, JSON.stringify({
+            phone: phoneStr,
+            wins: wins || []
+          }));
+        } catch (e) { /* ignore */ }
+      }
+
+      function renderMyWinsUI() {
+        var wins = state.myWins || [];
+        var count = wins.length;
+
+        if (count > 0) {
+          myWinsTopBtn.style.display = "inline-flex";
+          myWinsCountBadge.textContent = String(count);
+          statusWinsActionWrap.style.display = "block";
+
+          var latest = wins[0];
+          myWinsStripTitle.textContent = "您已中獎 " + count + " 筆好禮";
+          myWinsStripSub.textContent = "最新：" + latest.prizeLabel + "（" + latest.invoice + "）";
+
+          if (isValidClaimUrl(latest.claimUrl)) {
+            stripLineLink.href = latest.claimUrl;
+            stripLineLink.style.display = "inline-flex";
+          } else {
+            stripLineLink.removeAttribute("href");
+            stripLineLink.style.display = "none";
+          }
+          openMyWinsBtn.textContent = count > 1 ? ("全部(" + count + ")") : "紀錄";
+          myWinsStrip.classList.add("show");
+        } else {
+          myWinsTopBtn.style.display = "none";
+          statusWinsActionWrap.style.display = "none";
+          myWinsStrip.classList.remove("show");
+        }
+      }
+
+      function openMyWinsModal() {
+        var wins = state.myWins || [];
+        var savedPhone = getSavedPhone() || formatPhone(phoneInput.value);
+        myWinsModalSub.textContent = savedPhone
+          ? ("手機 " + maskPhone(savedPhone) + " 的中獎紀錄，點擊按鈕可直接開啟 LINE 優惠券領取。")
+          : "點擊右側綠色按鈕可直接開啟 LINE 優惠券頁面領取。";
+
+        if (wins.length === 0) {
+          myWinsList.innerHTML = '<div style="text-align:center; padding:26px 10px; color:var(--cream-muted); font-size:13px;">目前尚無中獎紀錄</div>';
+        } else {
+          myWinsList.innerHTML = wins.map(function (w) {
+            var hasUrl = isValidClaimUrl(w.claimUrl);
+            var actionHtml = hasUrl
+              ? '<a class="win-row-btn" href="' + escapeHtml(w.claimUrl) + '" target="_blank" rel="noopener noreferrer">開啟 LINE 券</a>'
+              : '<span class="win-row-nolink">門市核銷</span>';
+            return (
+              '<div class="win-row-card">' +
+                '<div class="win-row-info">' +
+                  '<div class="win-row-prize">' + escapeHtml(w.prizeLabel) + "</div>" +
+                  '<div class="win-row-meta">發票：' + escapeHtml(w.invoice) + " ｜ 序號：" + escapeHtml(w.code || "-") + "<br />時間：" + escapeHtml(w.time || "") + "</div>" +
+                "</div>" +
+                actionHtml +
+              "</div>"
+            );
+          }).join("");
+        }
+
+        myWinsModal.classList.add("open");
+      }
+
+      var lastFetchedPhone = "";
+      async function fetchMyWinsForPhone(phoneStr, force) {
+        var formatted = formatPhone(phoneStr);
+        if (!validatePhone(formatted)) return;
+        if (!force && formatted === lastFetchedPhone) return;
+        lastFetchedPhone = formatted;
+
+        // Instant UI render from cache first
+        var cached = loadCachedWinsForPhone(formatted);
+        if (cached.length > 0 && state.myWins.length === 0) {
+          state.myWins = cached;
+          renderMyWinsUI();
+        }
+
+        try {
+          var res = await callGasApi({ action: "getMyWins", phone: formatted });
+          if (res && res.ok && Array.isArray(res.wins)) {
+            state.myWins = res.wins;
+            saveCachedWinsForPhone(formatted, res.wins);
+            renderMyWinsUI();
+          }
+        } catch (e) { /* keep cached view */ }
+      }
+
+      myWinsTopBtn.addEventListener("click", openMyWinsModal);
+      openMyWinsBtn.addEventListener("click", openMyWinsModal);
+      statusOpenWinsBtn.addEventListener("click", openMyWinsModal);
+      closeMyWinsModal.addEventListener("click", function () { myWinsModal.classList.remove("open"); });
+      closeMyWinsBtn.addEventListener("click", function () { myWinsModal.classList.remove("open"); });
+      myWinsModal.addEventListener("click", function (e) { if (e.target === myWinsModal) myWinsModal.classList.remove("open"); });
 
       /* ===========================================================
        * 2. WEB AUDIO (iOS Safari Gesture-Safe)
@@ -1768,6 +2241,9 @@
         phoneInput.value = formatPhone(phoneInput.value);
         phoneInput.classList.remove("error");
         phoneError.textContent = "";
+        if (validatePhone(phoneInput.value)) {
+          fetchMyWinsForPhone(phoneInput.value, false);
+        }
       });
 
       entryForm.addEventListener("submit", async function (e) {
@@ -1803,9 +2279,17 @@
           var chk = await callGasApi({ action: "checkInvoice", invoice: invFormatted, phone: phoneFormatted });
           setConnStatus("connected");
           if (!chk.ok) {
+            if (chk.campaignStatus === "ended" || chk.campaignStatus === "not_started") {
+              applyCampaignStatusView(chk.campaignStatus, chk.startDate, chk.endDate);
+              return;
+            }
             showToast(chk.error || "發票驗證失敗");
             return;
           }
+          // Remember phone immediately once verified
+          savePhoneToBrowser(phoneFormatted);
+          fetchMyWinsForPhone(phoneFormatted, false);
+
           if (chk.duplicate && chk.existingRecord) {
             state.duplicateRecordRef = chk.existingRecord;
             duplicateAlertText.textContent = "發票號碼 " + chk.existingRecord.invoice + " 已於 " + chk.existingRecord.time + " 參加過抽獎（結果：" + chk.existingRecord.prizeLabel + "）。";
@@ -1856,11 +2340,15 @@
           state.currentRecord = null;
           state.hasSpunCurrent = false;
           invoiceInput.value = "";
-          phoneInput.value = "";
+          var saved = getSavedPhone();
+          phoneInput.value = saved || state.currentPhone || "";
           invoiceError.textContent = "";
           phoneError.textContent = "";
           invoiceInput.classList.remove("error");
           phoneInput.classList.remove("error");
+          if (validatePhone(phoneInput.value)) {
+            fetchMyWinsForPhone(phoneInput.value, true);
+          }
         }
         window.scrollTo(0, 0);
       }
@@ -2088,6 +2576,10 @@
             state.isSpinning = false;
             wheelPointer.classList.remove("tick");
             updateSpinButtons();
+            if (apiResult && (apiResult.campaignStatus === "ended" || apiResult.campaignStatus === "not_started")) {
+              applyCampaignStatusView(apiResult.campaignStatus, apiResult.startDate, apiResult.endDate);
+              return;
+            }
             if (apiResult && apiResult.duplicate && apiResult.existingRecord) {
               showToast("此發票已抽過獎，為您顯示原結果");
               state.hasSpunCurrent = true;
@@ -2150,6 +2642,25 @@
               state.isSpinning = false;
               state.hasSpunCurrent = true;
               state.currentRecord = record;
+              savePhoneToBrowser(record.phone);
+              if (record.isWin) {
+                // Immediately add newly won prize into customer's history list
+                var exists = state.myWins.some(function (w) { return w.invoice === record.invoice && w.code === record.code; });
+                if (!exists) {
+                  state.myWins.unshift({
+                    seq: record.seq,
+                    time: record.time,
+                    invoice: record.invoice,
+                    phone: record.phone,
+                    prizeLabel: record.prizeLabel,
+                    amount: record.amount,
+                    code: record.code,
+                    claimUrl: record.claimUrl || ""
+                  });
+                  saveCachedWinsForPhone(record.phone, state.myWins);
+                  renderMyWinsUI();
+                }
+              }
               wheelPointer.classList.remove("tick");
               drawWheel();
               updateSpinButtons();
@@ -2225,9 +2736,11 @@
       closeResultModal.addEventListener("click", function () { resultModal.classList.remove("open"); });
       resultModal.addEventListener("click", function (e) { if (e.target === resultModal) resultModal.classList.remove("open"); });
 
-      nextCustomerBtn.addEventListener("click", function () {
+      closeResultBtn.addEventListener("click", function () {
         resultModal.classList.remove("open");
-        returnToEntry(true);
+        if (wheelScreen.classList.contains("active")) {
+          returnToEntry(true);
+        }
       });
 
       soundToggleBtn.addEventListener("click", function () {
@@ -2342,6 +2855,7 @@
       window.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
           resultModal.classList.remove("open");
+          myWinsModal.classList.remove("open");
         }
       });
 
@@ -2356,6 +2870,16 @@
       resizeOverlayCanvases();
       rebuildWheelConfig();
       requestAnimationFrame(animateAmbient);
+
+      // Auto-fill remembered phone number & load personal winning history
+      var rememberedPhone = getSavedPhone();
+      if (rememberedPhone) {
+        phoneInput.value = rememberedPhone;
+        state.myWins = loadCachedWinsForPhone(rememberedPhone);
+        renderMyWinsUI();
+        fetchMyWinsForPhone(rememberedPhone, true);
+      }
+
       syncPublicConfig();
     })();
   </script>
