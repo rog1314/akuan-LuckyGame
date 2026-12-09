@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#180b0b" />
+  <title>阿官國際餐飲集團｜抽獎系統後台管理</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #15090a;
+      --card-bg: rgba(42, 17, 18, 0.92);
+      --gold: #dfb365;
+      --gold-light: #fae0a2;
+      --crimson: #9e1b1f;
+      --cream: #fcf5e7;
+      --cream-muted: rgba(252, 245, 231, 0.7);
+      --border-gold: rgba(223, 179, 101, 0.32);
+      --font-serif: "Noto Serif TC", "PMingLiU", Georgia, serif;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-deep);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(168, 28, 34, 0.32) 0%, transparent 55%),
+        linear-gradient(165deg, #200c0d 0%, #140809 65%, #1c0b0c 100%);
+      padding: max(18px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    }
+
+    button, input, select { touch-action: manipulation; }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .admin-header-left h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 4.5vw, 24px);
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+    }
+
+    .admin-header-left p {
+      font-size: 12.5px;
+      color: var(--cream-muted);
+      margin-top: 3px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .header-right > * + * { margin-left: 10px; }
+
+    .conn-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(18, 7, 8, 0.65);
+      border: 1px solid rgba(223, 179, 101, 0.25);
+      font-size: 12px;
+      color: var(--gold-light);
+    }
+
+    .conn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 7px;
+      background: #f0b429;
+      box-shadow: 0 0 8px #f0b429;
+    }
+
+    .conn-dot.ok { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+    .conn-dot.err { background: #f87171; box-shadow: 0 0 8px #f87171; }
+
+    /* Cards */
+    .panel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
+    }
+
+    .login-card {
+      max-width: 420px;
+      margin: 48px auto;
+      text-align: center;
+    }
+
+    .login-card h2 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      font-size: 13px;
+      color: var(--cream-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Form elements (16px to prevent iOS auto-zoom) */
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      text-align: left;
+    }
+
+    .input-ctrl, .select-ctrl {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(223, 179, 101, 0.34);
+      background: rgba(18, 7, 8, 0.78);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .input-ctrl:focus, .select-ctrl:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(223, 179, 101, 0.16);
+    }
+
+    .field-error {
+      min-height: 18px;
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: #ff9494;
+      text-align: left;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      text-decoration: none;
+      -webkit-appearance: none;
+    }
+
+    .btn:hover:not(:disabled) { background: rgba(223, 179, 101, 0.16); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f6d791 0%, #d5a147 55%, #b57e27 100%);
+      color: #29100e;
+      border-color: #fff0c4;
+      font-weight: 700;
+    }
+
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.05); }
+
+    .btn-danger {
+      border-color: rgba(255, 110, 110, 0.45);
+      color: #ff9d9d;
+    }
+
+    .btn-block { width: 100%; }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(41, 16, 14, 0.25);
+      border-top-color: #29100e;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin-right: 8px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(223, 179, 101, 0.22);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      margin: 0 8px 6px 0;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--cream-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: rgba(223, 179, 101, 0.22);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    /* Stats & Table */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-gap: 12px;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: rgba(18, 7, 8, 0.6);
+      border: 1px solid rgba(223, 179, 101, 0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .stat-card .num {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .stat-card .lbl {
+      font-size: 12px;
+      color: var(--cream-muted);
+      margin-top: 2px;
+    }
+
+    .rule-banner {
+      padding: 11px 15px;
+      border-radius: 12px;
+      background: rgba(223, 179, 101, 0.12);
+      border: 1px solid rgba(223, 179, 101, 0.35);
+      color: var(--gold-light);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .filter-bar .search-input {
+      max-width: 300px;
+      margin-bottom: 8px;
+    }
+
+    .table-wrap {
+      max-height: 420px;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid rgba(223, 179, 101, 0.22);
+      border-radius: 14px;
+      background: rgba(15, 6, 7, 0.55);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(223, 179, 101, 0.12);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #2b1011;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .empty-cell {
+      text-align: center;
+      padding: 36px 16px;
+      color: rgba(252, 245, 231, 0.45);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+
+    .toolbar > * { margin-top: 8px; }
+    .toolbar-group > * + * { margin-left: 8px; }
+
+    /* Prize Editor */
+    .prize-card {
+      background: rgba(18, 7, 8, 0.56);
+      border: 1px solid rgba(223, 179, 101, 0.22);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .prize-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-gap: 10px;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .prize-grid {
+        grid-template-columns: 1.6fr 0.9fr 1fr 0.75fr auto;
+        align-items: end;
+      }
+    }
+
+    .prize-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(223, 179, 101, 0.16);
+      font-size: 13px;
+      color: var(--cream-muted);
+    }
+
+    .prize-foot label {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 18px;
+      cursor: pointer;
+    }
+
+    .prize-foot input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-right: 6px;
+      accent-color: var(--gold);
+    }
+
+    /* Rules Section */
+    .rule-box {
+      background: rgba(18, 7, 8, 0.55);
+      border: 1px solid rgba(223, 179, 101, 0.24);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .rule-box h3 {
+      font-size: 15px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .rule-box .desc {
+      font-size: 12.5px;
+      color: var(--cream-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-gap: 12px;
+      gap: 12px;
+    }
+
+    @media (min-width: 620px) {
+      .rule-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(18, 7, 8, 0.55);
+      border: 1px solid rgba(223, 179, 101, 0.24);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .toggle-box input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      margin-left: 14px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 100;
+      background: rgba(34, 13, 14, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      max-width: 90vw;
+      text-align: center;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="admin-header">
+      <div class="admin-header-left">
+        <h1>阿官國際餐飲集團｜抽獎後台管理系統</h1>
+        <p>管理抽獎紀錄、獎項機率，以及「前幾次必中 / 個人累計中獎上限」規則</p>
+      </div>
+      <div class="header-right">
+        <div class="conn-badge">
+          <span class="conn-dot" id="connDot"></span>
+          <span id="connText">準備連線</span>
+        </div>
+        <a href="./index.html" class="btn" style="padding:7px 14px; font-size:12.5px;">前往前台抽獎頁</a>
+      </div>
+    </header>
+
+    <!-- LOGIN GATE -->
+    <section class="panel-card login-card" id="loginView">
+      <h2>後台管理登入</h2>
+      <p>請輸入後台管理密碼以讀取及修改 Google 試算表設定</p>
+      <div style="margin-bottom:14px;">
+        <label class="field-label" for="pwdInput">管理密碼（預設：akuan888）</label>
+        <input type="password" id="pwdInput" class="input-ctrl" placeholder="請輸入管理密碼" enterkeyhint="go" />
+        <div class="field-error" id="loginErr"></div>
+      </div>
+      <button type="button" class="btn btn-gold btn-block" id="loginBtn">登入後台管理</button>
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+    <section class="panel-card" id="dashboardView" style="display:none;">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="paneRecords">抽獎紀錄與統計</button>
+        <button type="button" class="tab-btn" data-tab="panePrizes">獎項與機率設定</button>
+        <button type="button" class="tab-btn" data-tab="paneRules">必中／個人上限規則</button>
+      </div>
+
+      <!-- TAB 1: RECORDS -->
+      <div class="pane active" id="paneRecords">
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="rule-banner" id="ruleBanner"></div>
+
+        <div class="filter-bar">
+          <input type="search" id="searchInput" class="input-ctrl search-input" placeholder="搜尋發票號碼、手機或序號⋯" />
+          <div class="toolbar-group">
+            <button type="button" class="btn" id="refreshBtn">重新整理</button>
+            <button type="button" class="btn btn-gold" id="exportCsvBtn">匯出 CSV 報表</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>序號</th>
+                <th>抽獎時間</th>
+                <th>發票號碼</th>
+                <th>手機號碼</th>
+                <th>抽中獎項</th>
+                <th>核銷序號</th>
+                <th>觸發規則</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="toolbar">
+          <span style="font-size:12px; color:var(--cream-muted);">列表顯示最新 200 筆，完整歷史與核銷狀態可同步於 Google 試算表查看。</span>
+          <button type="button" class="btn btn-danger" id="clearRecordsBtn">清除全部抽獎紀錄</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: PRIZES & PROBABILITIES -->
+      <div class="pane" id="panePrizes">
+        <div id="prizesList"></div>
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button type="button" class="btn" id="addPrizeBtn">＋ 新增獎項</button>
+            <button type="button" class="btn" id="resetPrizesBtn">恢復預設 5 獎項</button>
+          </div>
+          <span id="weightTotalText" style="font-size:13.5px; color:var(--gold-light); font-weight:600;"></span>
+        </div>
+        <div class="toolbar" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-gold" id="savePrizesBtn">儲存獎項與機率至試算表</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: RULES & SYSTEM -->
+      <div class="pane" id="paneRules">
+        <div class="rule-box">
+          <h3>必中與「個人累計中獎上限」規則</h3>
+          <p class="desc">
+            規則執行順序：① <strong>先檢查個人累計中獎上限</strong>（固定依該手機號碼統計，達到上限後一律抽出銘謝惠顧）→ ② <strong>再檢查前面幾次必中</strong>（保證抽出折價券）→ ③ <strong>其餘依設定機率權重抽選</strong>。
+          </p>
+
+          <div class="rule-grid">
+            <div>
+              <label class="field-label" for="maxWinsInput">個人累計中獎幾次後一律抽不中（針對個人手機，0＝無上限）</label>
+              <input type="number" min="0" max="9999" id="maxWinsInput" class="input-ctrl" value="0" />
+            </div>
+            <div>
+              <label class="field-label" for="guaranteedInput">前面幾次抽獎必定中獎（0＝關閉）</label>
+              <input type="number" min="0" max="9999" id="guaranteedInput" class="input-ctrl" value="3" />
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label class="field-label" for="ruleScopeSelect">「前面幾次必中」的計算對象（個人上限永遠針對個人手機）</label>
+            <select id="ruleScopeSelect" class="select-ctrl">
+              <option value="phone">針對個人手機號碼（每位客人前 N 次抽獎必中）</option>
+              <option value="global">全活動累計（整個活動最前面 N 次抽獎必中）</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="toggle-box">
+          <div>
+            <div style="font-weight:700; color:var(--gold-light); font-size:14px;">允許同一發票重複抽獎（測試模式）</div>
+            <div style="font-size:12px; color:var(--cream-muted); margin-top:2px;">正式活動請保持關閉，確保每張發票僅能抽獎乙次</div>
+          </div>
+          <input type="checkbox" id="allowDupToggle" />
+        </label>
+
+        <div class="rule-box">
+          <h3>變更後台管理密碼（選填）</h3>
+          <input type="password" id="newPwdInput" class="input-ctrl" placeholder="若不修改請留空" />
+        </div>
+
+        <div class="rule-box">
+          <h3>Google Apps Script 連線網址</h3>
+          <p class="desc">已預設套入您的正式部署網址，通常無需修改。</p>
+          <input type="url" id="gasUrlInput" class="input-ctrl" style="margin-bottom:10px;" />
+          <button type="button" class="btn" id="testConnBtn" style="padding:8px 14px; font-size:12.5px;">測試連線</button>
+        </div>
+
+        <div class="toolbar" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-gold" id="saveRulesBtn">儲存規則與系統設定</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===========================================================
+       * Google Apps Script 部署網址（已套用您的正式網址）
+       * =========================================================== */
+      const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbz0P6bSovkwpR76zMBYxahmNgMFj8yoZUR2-btYnxQNKUiQ2NplL3lvLXoOnnh0KQAf/exec";
+      const STORAGE_URL_KEY = "akuan_admin_gas_url_v3";
+
+      const DEFAULT_PRIZES = [
+        { id: "p100", label: "100元折價券", amount: 100, isWin: true,  weight: 5,  enabled: true, wheelSlots: 1 },
+        { id: "p50",  label: "50元折價券",  amount: 50,  isWin: true,  weight: 15, enabled: true, wheelSlots: 1 },
+        { id: "p30",  label: "30元折價券",  amount: 30,  isWin: true,  weight: 25, enabled: true, wheelSlots: 2 },
+        { id: "p20",  label: "20元折價券",  amount: 20,  isWin: true,  weight: 35, enabled: true, wheelSlots: 2 },
+        { id: "none", label: "銘謝惠顧",    amount: 0,   isWin: false, weight: 20, enabled: true, wheelSlots: 2 }
+      ];
+
+      var state = {
+        gasUrl: (function () {
+          try { return localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_GAS_API_URL; }
+          catch (e) { return DEFAULT_GAS_API_URL; }
+        })(),
+        password: "",
+        prizes: [],
+        rules: { ruleScope: "phone", guaranteedFirstDraws: 3, maxWinsLimit: 0, allowDuplicate: false },
+        stats: { totalDraws: 0, totalWins: 0, totalAmount: 0 },
+        history: []
+      };
+
+      var $ = function (id) { return document.getElementById(id); };
+      var connDot = $("connDot");
+      var connText = $("connText");
+      var loginView = $("loginView");
+      var dashboardView = $("dashboardView");
+      var pwdInput = $("pwdInput");
+      var loginErr = $("loginErr");
+      var loginBtn = $("loginBtn");
+
+      var statsGrid = $("statsGrid");
+      var ruleBanner = $("ruleBanner");
+      var searchInput = $("searchInput");
+      var recordsTbody = $("recordsTbody");
+      var refreshBtn = $("refreshBtn");
+      var exportCsvBtn = $("exportCsvBtn");
+      var clearRecordsBtn = $("clearRecordsBtn");
+
+      var prizesList = $("prizesList");
+      var addPrizeBtn = $("addPrizeBtn");
+      var resetPrizesBtn = $("resetPrizesBtn");
+      var weightTotalText = $("weightTotalText");
+      var savePrizesBtn = $("savePrizesBtn");
+
+      var maxWinsInput = $("maxWinsInput");
+      var guaranteedInput = $("guaranteedInput");
+      var ruleScopeSelect = $("ruleScopeSelect");
+      var allowDupToggle = $("allowDupToggle");
+      var newPwdInput = $("newPwdInput");
+      var gasUrlInput = $("gasUrlInput");
+      var testConnBtn = $("testConnBtn");
+      var saveRulesBtn = $("saveRulesBtn");
+      var toastEl = $("toast");
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function setConn(status, text) {
+        connDot.classList.remove("ok", "err");
+        if (status === "ok") connDot.classList.add("ok");
+        else if (status === "err") connDot.classList.add("err");
+        connText.textContent = text;
+      }
+
+      function callGasApi(payload, customUrl) {
+        var url = customUrl || state.gasUrl;
+        return new Promise(function (resolve, reject) {
+          var settled = false;
+          var timer = setTimeout(function () {
+            if (!settled) { settled = true; reject(new Error("連線逾時，請稍後再試")); }
+          }, 20000);
+
+          fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            redirect: "follow"
+          })
+            .then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.text();
+            })
+            .then(function (txt) {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              try { resolve(JSON.parse(txt)); }
+              catch (e) { reject(new Error("後端回傳格式異常")); }
+            })
+            .catch(function (err) {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              reject(err);
+            });
+        });
+      }
+
+      /* ===========================================================
+       * LOGIN & DATA FETCH
+       * =========================================================== */
+      pwdInput.addEventListener("keydown", function (e) { if (e.key === "Enter") loginBtn.click(); });
+
+      loginBtn.addEventListener("click", async function () {
+        var pwd = (pwdInput.value || "").trim();
+        if (!pwd) { loginErr.textContent = "請輸入後台管理密碼"; return; }
+        loginErr.textContent = "";
+        loginBtn.disabled = true;
+        loginBtn.innerHTML = '<span class="spinner"></span>驗證中⋯';
+        setConn("loading", "驗證連線中⋯");
+
+        try {
+          var res = await callGasApi({ action: "adminGetData", password: pwd });
+          if (!res.ok) {
+            loginErr.textContent = res.error || "密碼錯誤";
+            setConn("err", "驗證失敗");
+            return;
+          }
+          state.password = pwd;
+          applyData(res);
+          setConn("ok", "Google 試算表已連線");
+          loginView.style.display = "none";
+          dashboardView.style.display = "block";
+        } catch (err) {
+          loginErr.textContent = "無法連線後端：" + err.message;
+          setConn("err", "連線異常");
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.textContent = "登入後台管理";
+        }
+      });
+
+      function applyData(res) {
+        state.prizes = Array.isArray(res.prizes) ? res.prizes : [];
+        state.rules = Object.assign({ ruleScope: "phone", guaranteedFirstDraws: 3, maxWinsLimit: 0, allowDuplicate: false }, res.rules || {});
+        state.stats = res.stats || { totalDraws: 0, totalWins: 0, totalAmount: 0 };
+        state.history = res.history || [];
+        renderAll();
+      }
+
+      async function reloadData() {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = "同步中⋯";
+        try {
+          var res = await callGasApi({ action: "adminGetData", password: state.password });
+          if (res.ok) {
+            applyData(res);
+            setConn("ok", "Google 試算表已連線");
+            showToast("已同步最新 Google 試算表資料");
+          } else {
+            showToast(res.error || "同步失敗");
+          }
+        } catch (err) {
+          setConn("err", "連線異常");
+          showToast("同步失敗：" + err.message);
+        } finally {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = "重新整理";
+        }
+      }
+
+      refreshBtn.addEventListener("click", reloadData);
+
+      /* ===========================================================
+       * TABS & RENDERING
+       * =========================================================== */
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+          document.querySelectorAll(".pane").forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+          $(btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      function renderAll() {
+        var st = state.stats;
+        var winRate = st.totalDraws > 0 ? ((st.totalWins / st.totalDraws) * 100).toFixed(1) + "%" : "0%";
+        statsGrid.innerHTML =
+          '<div class="stat-card"><div class="num">' + st.totalDraws + '</div><div class="lbl">總抽獎次數</div></div>' +
+          '<div class="stat-card"><div class="num">' + st.totalWins + '</div><div class="lbl">總中獎筆數</div></div>' +
+          '<div class="stat-card"><div class="num">' + winRate + '</div><div class="lbl">實際中獎率</div></div>' +
+          '<div class="stat-card"><div class="num">$' + st.totalAmount + '</div><div class="lbl">累計發出折價</div></div>';
+
+        var capStr = state.rules.maxWinsLimit > 0
+          ? ("個人(同手機)累計中 " + state.rules.maxWinsLimit + " 次後一律抽不中")
+          : "個人中獎上限：無限制";
+        var guarScope = state.rules.ruleScope === "global" ? "全活動" : "個人(同手機)";
+        var guarStr = state.rules.guaranteedFirstDraws > 0
+          ? (guarScope + "前 " + state.rules.guaranteedFirstDraws + " 次必中")
+          : "未啟用前幾次必中";
+        ruleBanner.textContent = "目前生效規則：" + capStr + " ｜ " + guarStr + " ｜ 重複發票：" + (state.rules.allowDuplicate ? "允許(測試中)" : "禁止");
+
+        renderRecordsTable();
+        renderPrizesEditor();
+
+        maxWinsInput.value = state.rules.maxWinsLimit || 0;
+        guaranteedInput.value = state.rules.guaranteedFirstDraws || 0;
+        ruleScopeSelect.value = state.rules.ruleScope === "global" ? "global" : "phone";
+        allowDupToggle.checked = Boolean(state.rules.allowDuplicate);
+        gasUrlInput.value = state.gasUrl;
+        newPwdInput.value = "";
+      }
+
+      function renderRecordsTable() {
+        var q = (searchInput.value || "").trim().toLowerCase();
+        var filtered = state.history.filter(function (r) {
+          if (!q) return true;
+          return (
+            String(r.invoice || "").toLowerCase().indexOf(q) !== -1 ||
+            String(r.phone || "").toLowerCase().indexOf(q) !== -1 ||
+            String(r.code || "").toLowerCase().indexOf(q) !== -1 ||
+            String(r.prizeLabel || "").toLowerCase().indexOf(q) !== -1
+          );
+        });
+
+        if (filtered.length === 0) {
+          recordsTbody.innerHTML = '<tr><td colspan="7" class="empty-cell">查無符合的抽獎紀錄</td></tr>';
+          return;
+        }
+
+        recordsTbody.innerHTML = filtered.map(function (r) {
+          return (
+            "<tr>" +
+              "<td>#" + escapeHtml(r.seq || "-") + "</td>" +
+              "<td>" + escapeHtml(r.time) + "</td>" +
+              '<td style="font-weight:700; color:var(--gold-light);">' + escapeHtml(r.invoice) + "</td>" +
+              "<td>" + escapeHtml(r.phone) + "</td>" +
+              '<td style="color:' + (r.isWin ? "#fae0a2" : "rgba(252,245,231,0.52)") + "; font-weight:" + (r.isWin ? 700 : 400) + ';">' + escapeHtml(r.prizeLabel) + "</td>" +
+              '<td style="font-family:monospace;">' + escapeHtml(r.code || "-") + "</td>" +
+              '<td style="color:var(--cream-muted);">' + escapeHtml(r.ruleNote || "-") + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      searchInput.addEventListener("input", renderRecordsTable);
+
+      /* ===========================================================
+       * PRIZES EDITOR
+       * =========================================================== */
+      function renderPrizesEditor() {
+        prizesList.innerHTML = state.prizes.map(function (p, idx) {
+          return (
+            '<div class="prize-card" data-idx="' + idx + '">' +
+              '<div class="prize-grid">' +
+                '<div><label class="field-label">獎項名稱</label><input type="text" class="input-ctrl pe-label" value="' + escapeHtml(p.label) + '" /></div>' +
+                '<div><label class="field-label">折價金額</label><input type="number" min="0" class="input-ctrl pe-amount" value="' + (p.amount || 0) + '" /></div>' +
+                '<div><label class="field-label">機率權重 <span class="pe-pct" style="color:var(--gold);"></span></label><input type="number" min="0" class="input-ctrl pe-weight" value="' + (p.weight || 0) + '" /></div>' +
+                '<div><label class="field-label">輪盤格數</label><input type="number" min="1" max="4" class="input-ctrl pe-slots" value="' + (p.wheelSlots || 1) + '" /></div>' +
+                '<div><button type="button" class="btn btn-danger pe-del" data-del="' + idx + '" style="padding:10px 12px; font-size:12.5px;">刪除</button></div>' +
+              "</div>" +
+              '<div class="prize-foot">' +
+                '<label><input type="checkbox" class="pe-iswin" ' + (p.isWin ? "checked" : "") + " />屬於中獎項（取消勾選即為銘謝惠顧）</label>" +
+                '<label><input type="checkbox" class="pe-enabled" ' + (p.enabled !== false ? "checked" : "") + " />啟用此獎項</label>" +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+
+        prizesList.querySelectorAll(".pe-weight, .pe-enabled").forEach(function (el) {
+          el.addEventListener("input", updateWeightSummary);
+          el.addEventListener("change", updateWeightSummary);
+        });
+
+        prizesList.querySelectorAll(".pe-del").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (state.prizes.length <= 2) { showToast("至少需保留 2 個獎項"); return; }
+            collectPrizesFromDom();
+            state.prizes.splice(Number(btn.dataset.del), 1);
+            renderPrizesEditor();
+          });
+        });
+
+        updateWeightSummary();
+      }
+
+      function collectPrizesFromDom() {
+        var cards = prizesList.querySelectorAll(".prize-card");
+        var list = [];
+        cards.forEach(function (card, idx) {
+          var prev = state.prizes[idx] || {};
+          list.push({
+            id: prev.id || ("p_" + Date.now() + "_" + idx),
+            label: (card.querySelector(".pe-label").value || "").trim() || ("獎項" + (idx + 1)),
+            amount: Math.max(0, Number(card.querySelector(".pe-amount").value) || 0),
+            weight: Math.max(0, Number(card.querySelector(".pe-weight").value) || 0),
+            wheelSlots: Math.max(1, Math.min(4, Math.floor(Number(card.querySelector(".pe-slots").value) || 1))),
+            isWin: card.querySelector(".pe-iswin").checked,
+            enabled: card.querySelector(".pe-enabled").checked
+          });
+        });
+        state.prizes = list;
+        return list;
+      }
+
+      function updateWeightSummary() {
+        var cards = prizesList.querySelectorAll(".prize-card");
+        var sum = 0;
+        cards.forEach(function (c) {
+          if (c.querySelector(".pe-enabled").checked) {
+            sum += Math.max(0, Number(c.querySelector(".pe-weight").value) || 0);
+          }
+        });
+        weightTotalText.textContent = sum > 0 ? ("啟用獎項權重總和：" + sum) : "請至少設定一個權重大於 0 的啟用獎項";
+        cards.forEach(function (c) {
+          var on = c.querySelector(".pe-enabled").checked;
+          var w = on ? Math.max(0, Number(c.querySelector(".pe-weight").value) || 0) : 0;
+          var pct = sum > 0 ? ((w / sum) * 100).toFixed(1) + "%" : "0%";
+          c.querySelector(".pe-pct").textContent = "(" + pct + ")";
+        });
+      }
+
+      addPrizeBtn.addEventListener("click", function () {
+        collectPrizesFromDom();
+        state.prizes.push({ id: "p_" + Date.now(), label: "新折價券", amount: 10, isWin: true, weight: 10, enabled: true, wheelSlots: 1 });
+        renderPrizesEditor();
+      });
+
+      resetPrizesBtn.addEventListener("click", function () {
+        state.prizes = JSON.parse(JSON.stringify(DEFAULT_PRIZES));
+        renderPrizesEditor();
+        showToast("已載入預設 5 獎項，請按「儲存」寫入試算表");
+      });
+
+      savePrizesBtn.addEventListener("click", async function () {
+        var list = collectPrizesFromDom();
+        if (list.filter(function (p) { return p.enabled; }).length === 0) {
+          showToast("至少須啟用 1 個獎項");
+          return;
+        }
+        savePrizesBtn.disabled = true;
+        savePrizesBtn.innerHTML = '<span class="spinner"></span>儲存中⋯';
+        try {
+          var res = await callGasApi({ action: "adminSaveConfig", password: state.password, prizes: list });
+          if (!res.ok) { showToast(res.error || "儲存失敗"); return; }
+          await reloadData();
+          showToast("獎項與機率已更新至 Google 試算表！");
+        } catch (err) {
+          showToast("儲存失敗：" + err.message);
+        } finally {
+          savePrizesBtn.disabled = false;
+          savePrizesBtn.textContent = "儲存獎項與機率至試算表";
+        }
+      });
+
+      /* ===========================================================
+       * RULES & SYSTEM ACTIONS
+       * =========================================================== */
+      saveRulesBtn.addEventListener("click", async function () {
+        var nextUrl = (gasUrlInput.value || "").trim();
+        if (!/^https:\/\/script\.google\.com\//i.test(nextUrl)) {
+          showToast("GAS 網址格式不正確");
+          return;
+        }
+        state.gasUrl = nextUrl;
+        try { localStorage.setItem(STORAGE_URL_KEY, nextUrl); } catch (e) { /* ignore */ }
+
+        var payloadRules = {
+          ruleScope: ruleScopeSelect.value === "global" ? "global" : "phone",
+          guaranteedFirstDraws: Math.max(0, Math.floor(Number(guaranteedInput.value) || 0)),
+          maxWinsLimit: Math.max(0, Math.floor(Number(maxWinsInput.value) || 0)),
+          allowDuplicate: allowDupToggle.checked,
+          newPassword: (newPwdInput.value || "").trim()
+        };
+
+        saveRulesBtn.disabled = true;
+        saveRulesBtn.innerHTML = '<span class="spinner"></span>儲存中⋯';
+        try {
+          var res = await callGasApi({ action: "adminSaveConfig", password: state.password, rules: payloadRules });
+          if (!res.ok) { showToast(res.error || "儲存失敗"); return; }
+          if (payloadRules.newPassword) state.password = payloadRules.newPassword;
+          await reloadData();
+          showToast("規則與設定已同步至 Google 試算表！");
+        } catch (err) {
+          showToast("儲存失敗：" + err.message);
+        } finally {
+          saveRulesBtn.disabled = false;
+          saveRulesBtn.textContent = "儲存規則與系統設定";
+        }
+      });
+
+      testConnBtn.addEventListener("click", async function () {
+        var url = (gasUrlInput.value || "").trim();
+        testConnBtn.disabled = true;
+        testConnBtn.textContent = "測試中⋯";
+        try {
+          var res = await callGasApi({ action: "getConfig" }, url);
+          if (res && res.ok) showToast("連線成功！目前啟用 " + (res.prizes ? res.prizes.length : 0) + " 個獎項");
+          else showToast("連線失敗：" + (res && res.error ? res.error : "未知錯誤"));
+        } catch (err) {
+          showToast("無法連線：" + err.message);
+        } finally {
+          testConnBtn.disabled = false;
+          testConnBtn.textContent = "測試連線";
+        }
+      });
+
+      clearRecordsBtn.addEventListener("click", async function () {
+        if (!confirm("確定要清除 Google 試算表內所有抽獎紀錄嗎？此動作無法復原。")) return;
+        try {
+          var res = await callGasApi({ action: "adminClearHistory", password: state.password });
+          if (!res.ok) { showToast(res.error || "清除失敗"); return; }
+          await reloadData();
+          showToast("已清除所有抽獎紀錄");
+        } catch (err) {
+          showToast("清除失敗：" + err.message);
+        }
+      });
+
+      exportCsvBtn.addEventListener("click", function () {
+        if (state.history.length === 0) { showToast("目前無紀錄可匯出"); return; }
+        var headers = ["序號", "抽獎時間", "發票號碼", "手機號碼", "抽中獎項", "折價金額", "核銷序號", "觸發規則"];
+        var rows = state.history.map(function (r) {
+          return [r.seq || "", r.time, r.invoice, r.phone, r.prizeLabel, r.amount || 0, r.code || "-", r.ruleNote || "-"];
+        });
+        var csv = "\uFEFF" + [headers].concat(rows).map(function (row) {
+          return row.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(",");
+        }).join("\r\n");
+
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "阿官餐飲抽獎紀錄_" + new Date().toISOString().slice(0, 10) + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("CSV 報表已下載！");
+      });
+
+      // Ping connection dot on load
+      callGasApi({ action: "getConfig" })
+        .then(function (r) { setConn(r && r.ok ? "ok" : "err", r && r.ok ? "Google 試算表連線正常" : "連線異常"); })
+        .catch(function () { setConn("err", "無法連線試算表"); });
+    })();
+  </script>
+</body>
+</html>
