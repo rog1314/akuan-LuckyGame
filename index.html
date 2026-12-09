@@ -1,0 +1,3692 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#180b0b" />
+  <title>阿官國際餐飲集團｜消費滿額幸運抽獎</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #180b0b;
+      --bg-lacquer: #261011;
+      --crimson: #9e1b1f;
+      --crimson-bright: #c8252b;
+      --crimson-dark: #6b0f13;
+      --gold: #dfb365;
+      --gold-light: #fae0a2;
+      --gold-dark: #9c722f;
+      --cream: #fcf5e7;
+      --cream-muted: rgba(252, 245, 231, 0.74);
+      --border-gold: rgba(223, 179, 101, 0.36);
+      --shadow-deep: 0 20px 56px rgba(0, 0, 0, 0.62);
+      --radius-lg: 24px;
+      --radius-md: 14px;
+      --font-serif: "Noto Serif TC", "PMingLiU", "Songti TC", Georgia, serif;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      height: 100%;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      background-color: var(--bg-deep);
+    }
+
+    body {
+      min-height: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-deep);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(190, 38, 43, 0.42) 0%, rgba(120, 18, 22, 0.18) 38%, transparent 70%),
+        radial-gradient(circle at 12% 88%, rgba(223, 179, 101, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(168, 28, 34, 0.24) 0%, transparent 48%),
+        linear-gradient(160deg, #210d0e 0%, #150809 55%, #1d0b0d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-right: max(14px, env(safe-area-inset-right));
+      padding-bottom: max(36px, env(safe-area-inset-bottom));
+      padding-left: max(14px, env(safe-area-inset-left));
+    }
+
+    button, input, select {
+      touch-action: manipulation;
+    }
+
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.065;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23dfb365' stroke-width='1'%3E%3Cpath d='M0 40h80M40 0v80M20 20h40v40H20zM0 0l20 20M80 0L60 20M0 80l20-20M80 80L60 60'/%3E%3C/g%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(34, 14, 15, 0.72);
+      border: 1px solid rgba(223, 179, 101, 0.25);
+    }
+
+    .conn-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 7px;
+      background: #f0b429;
+      box-shadow: 0 0 8px #f0b429;
+      flex-shrink: 0;
+    }
+
+    .conn-dot.cloud {
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .top-actions > * + * {
+      margin-left: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(34, 14, 15, 0.76);
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(158, 27, 31, 0.55);
+      border-color: var(--gold-light);
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn span {
+      margin-left: 6px;
+    }
+
+    /* Main container */
+    .app-shell {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Brand Header */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 20px;
+      animation: fadeDown 0.65s ease both;
+    }
+
+    .seal-emblem {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 10px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seal-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #c62828 0%, #861418 100%);
+      border: 2px solid var(--gold);
+      box-shadow:
+        inset 0 0 0 3px rgba(250, 224, 162, 0.24),
+        0 10px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 30px;
+      color: var(--gold-light);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      transform: rotate(-3deg);
+    }
+
+    .brand-subtitle {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .brand-subtitle::before,
+    .brand-subtitle::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      margin: 0 10px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .brand-subtitle::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 6vw, 38px);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #f3d084;
+      background: linear-gradient(180deg, #fff5dc 0%, #f1cc80 55%, #c9943e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.25;
+    }
+
+    .brand-tagline {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--cream-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* Step progress indicator */
+    .step-indicator {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(34, 14, 15, 0.76);
+      border: 1px solid rgba(223, 179, 101, 0.25);
+      margin-bottom: 20px;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12.5px;
+      color: rgba(252, 245, 231, 0.48);
+      font-weight: 500;
+    }
+
+    .step-pill .step-num {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      margin-right: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid rgba(223, 179, 101, 0.35);
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .step-pill.active {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .step-pill.active .step-num {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #2b100f;
+      border-color: transparent;
+      box-shadow: 0 0 10px rgba(223, 179, 101, 0.5);
+    }
+
+    .step-pill.done {
+      color: var(--gold);
+    }
+
+    .step-pill.done .step-num {
+      background: rgba(223, 179, 101, 0.22);
+      border-color: var(--gold);
+    }
+
+    .step-divider {
+      width: 22px;
+      height: 1px;
+      margin: 0 10px;
+      background: rgba(223, 179, 101, 0.4);
+    }
+
+    /* Screens */
+    .screen {
+      width: 100%;
+      display: none;
+      animation: fadeUp 0.45s ease both;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Luxury Card */
+    .luxury-card {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      background: linear-gradient(165deg, rgba(54, 21, 23, 0.94) 0%, rgba(30, 12, 13, 0.96) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 30px 28px 26px;
+      box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(250, 224, 162, 0.22);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+
+    .luxury-card::before,
+    .luxury-card::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .luxury-card::before {
+      top: 11px;
+      left: 11px;
+      border-width: 2px 0 0 2px;
+      border-top-left-radius: 6px;
+    }
+
+    .luxury-card::after {
+      bottom: 11px;
+      right: 11px;
+      border-width: 0 2px 2px 0;
+      border-bottom-right-radius: 6px;
+    }
+
+    .card-heading {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .card-heading h2 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .card-heading p {
+      font-size: 13px;
+      color: var(--cream-muted);
+      line-height: 1.55;
+    }
+
+    /* Prize preview strip */
+    .prize-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+      grid-gap: 8px;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .prize-chip {
+      background: linear-gradient(180deg, rgba(158, 27, 31, 0.34), rgba(80, 14, 17, 0.45));
+      border: 1px solid rgba(223, 179, 101, 0.32);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .prize-chip.featured {
+      background: linear-gradient(160deg, rgba(223, 179, 101, 0.28), rgba(158, 27, 31, 0.45));
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(223, 179, 101, 0.18);
+    }
+
+    .prize-chip .amt {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1.15;
+    }
+
+    .prize-chip .lbl {
+      display: block;
+      font-size: 11px;
+      color: var(--cream-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Form Controls - font-size >= 16px prevents iOS Safari auto-zoom! */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 7px;
+      letter-spacing: 0.04em;
+    }
+
+    .form-hint {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: rgba(252, 245, 231, 0.52);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--gold);
+      opacity: 0.85;
+      pointer-events: none;
+      display: flex;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 13px 14px 13px 42px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(223, 179, 101, 0.32);
+      background: rgba(18, 7, 8, 0.72);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field::placeholder {
+      color: rgba(252, 245, 231, 0.34);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+    }
+
+    .input-field:focus {
+      border-color: var(--gold-light);
+      background: rgba(26, 10, 11, 0.9);
+      box-shadow: 0 0 0 3px rgba(223, 179, 101, 0.18);
+    }
+
+    .input-field.error {
+      border-color: #ff6b6b;
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.16);
+    }
+
+    .field-error {
+      min-height: 18px;
+      margin-top: 5px;
+      font-size: 12px;
+      color: #ff9494;
+      line-height: 1.4;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      position: relative;
+      width: 100%;
+      padding: 14px 20px;
+      border: 1px solid rgba(250, 224, 162, 0.65);
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #c9262c 0%, #96161b 55%, #b72025 100%);
+      color: #fff8e7;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(158, 27, 31, 0.48), inset 0 1px 0 rgba(255, 237, 194, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-appearance: none;
+    }
+
+    .btn-primary > * + * {
+      margin-left: 8px;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f6d791 0%, #d5a147 55%, #b57e27 100%);
+      color: #29100e;
+      border-color: #fff0c4;
+      box-shadow: 0 10px 24px rgba(213, 161, 71, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-secondary {
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-appearance: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(223, 179, 101, 0.15);
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 248, 231, 0.35);
+      border-top-color: #fff8e7;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: inline-block;
+    }
+
+    .btn-gold .spinner {
+      border-color: rgba(41, 16, 14, 0.25);
+      border-top-color: #29100e;
+    }
+
+    .form-footer-note {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 11.5px;
+      color: rgba(252, 245, 231, 0.52);
+      line-height: 1.65;
+    }
+
+    .inline-alert {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(200, 37, 43, 0.22);
+      border: 1px solid rgba(255, 128, 128, 0.45);
+      color: #ffd8d8;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .inline-alert.show {
+      display: block;
+      animation: shake 0.38s ease;
+    }
+
+    .inline-alert-action {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--gold-light);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 0;
+    }
+
+    /* ===================== WHEEL SCREEN ===================== */
+    .participant-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(42, 17, 18, 0.88);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--cream);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+    }
+
+    .participant-badge span {
+      margin: 2px 8px;
+    }
+
+    .participant-badge strong {
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .change-link {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 2px 6px;
+      font-family: inherit;
+    }
+
+    .wheel-layout {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-gap: 24px;
+      gap: 24px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .wheel-layout {
+        grid-template-columns: minmax(400px, 460px) 320px;
+        justify-content: center;
+        gap: 36px;
+      }
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: min(86vw, 420px);
+      height: min(86vw, 420px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .wheel-halo {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(223, 179, 101, 0.26) 0%, rgba(190, 38, 43, 0.14) 52%, transparent 72%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.68));
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      transform-origin: 50% 14px;
+      z-index: 15;
+      width: 48px;
+      height: 58px;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+      transition: transform 0.06s ease-out;
+      pointer-events: none;
+    }
+
+    .wheel-pointer.tick {
+      transform: translateX(-50%) rotate(-15deg);
+    }
+
+    .center-spin-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 14;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 3px solid #fff0c2;
+      background: radial-gradient(circle at 35% 30%, #f9df9d 0%, #d49e43 45%, #8d5c17 100%);
+      color: #2c0f0e;
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 0 5px rgba(107, 15, 19, 0.92),
+        0 0 0 7px rgba(223, 179, 101, 0.8),
+        0 10px 22px rgba(0, 0, 0, 0.65),
+        inset 0 2px 4px rgba(255, 255, 255, 0.75);
+      transition: transform 0.18s ease;
+    }
+
+    .center-spin-btn small {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    .center-spin-btn:active:not(:disabled) {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+
+    .center-spin-btn:disabled {
+      cursor: not-allowed;
+      filter: brightness(0.88);
+    }
+
+    .wheel-side-panel {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(165deg, rgba(50, 19, 21, 0.9) 0%, rgba(28, 11, 12, 0.94) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-deep);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+    }
+
+    .panel-title svg {
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .prize-list {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .prize-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: rgba(18, 7, 8, 0.54);
+      border: 1px solid rgba(223, 179, 101, 0.18);
+      font-size: 13.5px;
+      margin-bottom: 8px;
+    }
+
+    .prize-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .prize-list li.top-prize {
+      background: linear-gradient(90deg, rgba(223, 179, 101, 0.22), rgba(158, 27, 31, 0.28));
+      border-color: rgba(223, 179, 101, 0.55);
+    }
+
+    .prize-list .left {
+      display: inline-flex;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .prize-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-right: 9px;
+      border: 1.5px solid rgba(255, 240, 200, 0.7);
+      flex-shrink: 0;
+    }
+
+    .prize-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(223, 179, 101, 0.16);
+      color: var(--gold-light);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .prize-tag.muted {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(252, 245, 231, 0.56);
+    }
+
+    /* ===================== MODALS ===================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(10, 3, 4, 0.82);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.25s ease both;
+    }
+
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      background: linear-gradient(170deg, #3c1517 0%, #220b0c 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.8), 0 0 36px rgba(223, 179, 101, 0.2);
+      text-align: center;
+      animation: popIn 0.35s ease both;
+      max-height: 90dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-box.wide {
+      max-width: 780px;
+      text-align: left;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(223, 179, 101, 0.35);
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--gold-light);
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-badge {
+      display: inline-block;
+      padding: 4px 15px;
+      border-radius: 999px;
+      background: rgba(223, 179, 101, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+    }
+
+    .result-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 900;
+      color: #f3d084;
+      background: linear-gradient(180deg, #fff6df 0%, #f1cc80 65%, #c79035 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .result-desc {
+      font-size: 13.5px;
+      color: var(--cream-muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .coupon-ticket {
+      position: relative;
+      background: linear-gradient(135deg, #fffaf0 0%, #f6e7c8 100%);
+      color: #3a1414;
+      border-radius: 16px;
+      padding: 18px 16px 16px;
+      margin: 0 auto 20px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      border: 2px solid #d5a147;
+      overflow: hidden;
+    }
+
+    .coupon-ticket::before,
+    .coupon-ticket::after {
+      content: "";
+      position: absolute;
+      top: 56%;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #2b0f10;
+      transform: translateY(-50%);
+    }
+
+    .coupon-ticket::before { left: -11px; }
+    .coupon-ticket::after { right: -11px; }
+
+    .coupon-top {
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed rgba(158, 27, 31, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .coupon-brand {
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #8d1a1f;
+      margin-bottom: 4px;
+    }
+
+    .coupon-amount {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 900;
+      color: #9e1b1f;
+      line-height: 1.1;
+    }
+
+    .coupon-amount span {
+      font-size: 16px;
+      font-weight: 700;
+      margin-left: 3px;
+    }
+
+    .coupon-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-gap: 6px 10px;
+      gap: 6px 10px;
+      text-align: left;
+      font-size: 11.5px;
+      color: #5d3a2c;
+      padding: 0 4px;
+    }
+
+    .coupon-meta strong {
+      display: block;
+      font-size: 12.5px;
+      color: #2b100f;
+      letter-spacing: 0.03em;
+    }
+
+    .coupon-code-pill {
+      margin-top: 12px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(158, 27, 31, 0.1);
+      border: 1px solid rgba(158, 27, 31, 0.24);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #8d1a1f;
+    }
+
+    .thanks-illustration {
+      width: 78px;
+      height: 78px;
+      margin: 4px auto 16px;
+      border-radius: 50%;
+      background: rgba(223, 179, 101, 0.12);
+      border: 1.5px solid rgba(223, 179, 101, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+
+    .modal-actions > * {
+      width: 100%;
+    }
+
+    .modal-actions > * + * {
+      margin-top: 10px;
+    }
+
+    /* Long-press image preview for LINE / iOS Safari */
+    .save-img-preview {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      margin: 12px 0;
+      display: block;
+    }
+
+    /* ===================== ADMIN MODAL ===================== */
+    .admin-lock-box {
+      max-width: 360px;
+      margin: 18px auto 8px;
+      text-align: center;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 14px 0 16px;
+      border-bottom: 1px solid rgba(223, 179, 101, 0.22);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      margin: 0 8px 6px 0;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cream-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: rgba(223, 179, 101, 0.22);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .admin-pane {
+      display: none;
+    }
+
+    .admin-pane.active {
+      display: block;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      grid-gap: 10px;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: rgba(18, 7, 8, 0.55);
+      border: 1px solid rgba(223, 179, 101, 0.22);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-box .num {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .stat-box .lbl {
+      font-size: 11.5px;
+      color: var(--cream-muted);
+    }
+
+    .rule-status-banner {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(223, 179, 101, 0.12);
+      border: 1px solid rgba(223, 179, 101, 0.35);
+      font-size: 12.5px;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .history-table-wrap {
+      max-height: 270px;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid rgba(223, 179, 101, 0.22);
+      border-radius: 12px;
+      background: rgba(15, 6, 7, 0.52);
+    }
+
+    table.history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.history-table th,
+    table.history-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(223, 179, 101, 0.12);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.history-table th {
+      position: sticky;
+      top: 0;
+      background: #2b1011;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: rgba(252, 245, 231, 0.45);
+      font-size: 13px;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .admin-toolbar > * {
+      margin-top: 8px;
+    }
+
+    /* Prize editor cards (mobile-friendly!) */
+    .prize-edit-card {
+      background: rgba(18, 7, 8, 0.55);
+      border: 1px solid rgba(223, 179, 101, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .prize-edit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-gap: 8px;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .prize-edit-grid {
+        grid-template-columns: 1.5fr 0.9fr 0.9fr 0.7fr auto;
+        align-items: end;
+      }
+    }
+
+    .mini-label {
+      display: block;
+      font-size: 11px;
+      color: var(--cream-muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-input, .mini-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(223, 179, 101, 0.35);
+      background: rgba(30, 12, 13, 0.92);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 16px;
+      -webkit-appearance: none;
+    }
+
+    .prize-edit-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(223, 179, 101, 0.16);
+      font-size: 12.5px;
+      color: var(--cream-muted);
+    }
+
+    .prize-edit-footer label {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 12px;
+      cursor: pointer;
+    }
+
+    .prize-edit-footer input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-right: 6px;
+      accent-color: var(--gold);
+    }
+
+    .del-prize-btn {
+      background: none;
+      border: 1px solid rgba(255, 110, 110, 0.4);
+      color: #ff9d9d;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .rule-card {
+      background: rgba(18, 7, 8, 0.52);
+      border: 1px solid rgba(223, 179, 101, 0.22);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .rule-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .rule-card-desc {
+      font-size: 12px;
+      color: var(--cream-muted);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .rule-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-gap: 10px;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .rule-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(18, 7, 8, 0.52);
+      border: 1px solid rgba(223, 179, 101, 0.22);
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-left: 12px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .app-footer {
+      position: relative;
+      z-index: 5;
+      margin-top: 28px;
+      text-align: center;
+      font-size: 11.5px;
+      color: rgba(252, 245, 231, 0.42);
+      letter-spacing: 0.05em;
+      padding: 0 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 120;
+      background: rgba(34, 13, 14, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      max-width: 90vw;
+      text-align: center;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @media (max-width: 440px) {
+      .luxury-card {
+        padding: 24px 18px 22px;
+      }
+      .center-spin-btn {
+        width: 74px;
+        height: 74px;
+        font-size: 16px;
+      }
+      .icon-btn span {
+        display: none;
+      }
+      .step-indicator {
+        padding: 6px 12px;
+      }
+      .step-divider {
+        width: 14px;
+        margin: 0 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="conn-pill" id="connPill" title="目前資料庫連線模式">
+      <span class="conn-dot" id="connDot"></span>
+      <span id="connText">本機預覽模式</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="soundToggleBtn" title="切換音效">
+        <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="soundOffIcon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span id="soundLabel">音效開啟</span>
+      </button>
+      <button type="button" class="icon-btn" id="openAdminBtn" title="後台管理與紀錄">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
+        </svg>
+        <span>後台設定</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <!-- Brand Header -->
+    <header class="brand-header">
+      <div class="seal-emblem" aria-hidden="true">
+        <div class="seal-box">官</div>
+      </div>
+      <div class="brand-subtitle">阿官國際餐飲集團</div>
+      <h1 class="brand-title">消費好禮・幸運轉轉樂</h1>
+      <p class="brand-tagline">登錄消費發票與手機號碼，立即轉出美味折價券</p>
+    </header>
+
+    <!-- Step Indicator -->
+    <nav class="step-indicator" aria-label="抽獎步驟">
+      <div class="step-pill active" id="stepInd1">
+        <span class="step-num">1</span>
+        <span>登錄發票</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-pill" id="stepInd2">
+        <span class="step-num">2</span>
+        <span>轉動輪盤</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-pill" id="stepInd3">
+        <span class="step-num">3</span>
+        <span>領取好禮</span>
+      </div>
+    </nav>
+
+    <!-- STEP 1: ENTRY FORM -->
+    <section class="screen active" id="entryScreen">
+      <div class="luxury-card">
+        <div class="card-heading">
+          <h2>輸入消費資料參加抽獎</h2>
+          <p>每張有效消費發票可參加乙次幸運輪盤抽獎</p>
+        </div>
+
+        <!-- Dynamically rendered from active backend prizes -->
+        <div class="prize-preview" id="prizePreviewGrid" aria-label="獎項一覽"></div>
+
+        <div class="inline-alert" id="duplicateAlert" role="alert">
+          <div id="duplicateAlertText">此發票號碼已參加過抽獎。</div>
+          <button type="button" class="inline-alert-action" id="viewPrevResultBtn">查看先前抽獎結果 →</button>
+        </div>
+
+        <form id="entryForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="invoiceInput">
+              <span>消費發票號碼</span>
+              <span class="form-hint">2 碼英文 + 8 碼數字</span>
+            </label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+                  <path d="M8 7h8"></path>
+                  <path d="M8 11h8"></path>
+                  <path d="M8 15h5"></path>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="invoiceInput"
+                class="input-field"
+                placeholder="例如：AB-12345678"
+                maxlength="11"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                enterkeyhint="next"
+                required
+              />
+            </div>
+            <div class="field-error" id="invoiceError"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="phoneInput">
+              <span>手機號碼</span>
+              <span class="form-hint">台灣手機 09 開頭共 10 碼</span>
+            </label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </span>
+              <input
+                type="tel"
+                id="phoneInput"
+                class="input-field"
+                placeholder="例如：0912-345-678"
+                maxlength="12"
+                autocomplete="tel"
+                inputmode="numeric"
+                enterkeyhint="done"
+                required
+              />
+            </div>
+            <div class="field-error" id="phoneError"></div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="enterWheelBtn">
+            <span>進入抽獎輪盤</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <p class="form-footer-note">
+          抽獎結果將同步紀錄於系統後台作為核銷依據。<br />
+          折價券限阿官國際餐飲集團旗下門市消費使用，詳情依門市公告為準。
+        </p>
+      </div>
+    </section>
+
+    <!-- STEP 2: LUCKY WHEEL -->
+    <section class="screen" id="wheelScreen">
+      <div class="participant-badge">
+        <span>發票：<strong id="displayInvoice">AB-12345678</strong></span>
+        <span>手機：<strong id="displayPhone">0912-***-678</strong></span>
+        <button type="button" class="change-link" id="backToEntryBtn">更換資料</button>
+      </div>
+
+      <div class="wheel-layout">
+        <!-- Wheel Stage -->
+        <div class="wheel-stage" id="wheelStage">
+          <div class="wheel-halo" aria-hidden="true"></div>
+
+          <div class="wheel-pointer" id="wheelPointer" aria-hidden="true">
+            <svg viewBox="0 0 60 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ptrGold" x1="30" y1="4" x2="30" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFF5D4"/>
+                  <stop offset="45%" stop-color="#E5B65A"/>
+                  <stop offset="100%" stop-color="#9A681C"/>
+                </linearGradient>
+                <linearGradient id="ptrRuby" x1="30" y1="14" x2="30" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E53935"/>
+                  <stop offset="100%" stop-color="#7F0F13"/>
+                </linearGradient>
+              </defs>
+              <path d="M30 68L10 26C7 19 11 6 30 6C49 6 53 19 50 26L30 68Z" fill="url(#ptrGold)" stroke="#FFF4CE" stroke-width="2.5"/>
+              <circle cx="30" cy="24" r="9.5" fill="url(#ptrRuby)" stroke="#FFF0C2" stroke-width="2"/>
+              <circle cx="27" cy="21" r="2.5" fill="rgba(255,255,255,0.65)"/>
+            </svg>
+          </div>
+
+          <canvas id="wheelCanvas" width="840" height="840" aria-label="阿官國際餐飲集團抽獎輪盤"></canvas>
+
+          <button type="button" class="center-spin-btn" id="centerSpinBtn" aria-label="開始抽獎">
+            <span>抽獎</span>
+            <small>START</small>
+          </button>
+        </div>
+
+        <!-- Side Legend & Action Card -->
+        <aside class="wheel-side-panel">
+          <h3 class="panel-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>本期活動獎項</span>
+          </h3>
+
+          <ul class="prize-list" id="prizeLegendList"></ul>
+
+          <button type="button" class="btn-primary btn-gold" id="bigSpinBtn">
+            <span>立即轉動幸運輪盤</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    © 阿官國際餐飲集團 A-KUAN International Catering Group. All Rights Reserved.
+  </footer>
+
+  <!-- RESULT MODAL -->
+  <div class="modal-backdrop" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeResultModal" aria-label="關閉">×</button>
+      <div class="result-badge" id="resultBadge">恭喜中獎</div>
+      <h2 class="result-title" id="resultTitle">獲得 100 元折價券</h2>
+      <p class="result-desc" id="resultDesc">感謝蒞臨阿官國際餐飲集團，請保存下方電子折價券於下次消費出示使用。</p>
+
+      <!-- Coupon Ticket -->
+      <div class="coupon-ticket" id="couponTicket">
+        <div class="coupon-top">
+          <div class="coupon-brand">阿官國際餐飲集團・電子折價券</div>
+          <div class="coupon-amount" id="couponAmount">NT$ 100<span>元</span></div>
+        </div>
+        <div class="coupon-meta">
+          <div>
+            發票號碼
+            <strong id="couponInvoice">AB-12345678</strong>
+          </div>
+          <div>
+            登記手機
+            <strong id="couponPhone">0912-***-678</strong>
+          </div>
+          <div>
+            開立時間
+            <strong id="couponTime">2026/12/09 14:15</strong>
+          </div>
+          <div>
+            使用說明
+            <strong>結帳出示核銷</strong>
+          </div>
+        </div>
+        <div class="coupon-code-pill" id="couponCode">AK-100-X8K2M</div>
+      </div>
+
+      <!-- Thanks graphic -->
+      <div class="thanks-illustration" id="thanksBox" style="display:none;" aria-hidden="true">🍲</div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-primary btn-gold" id="downloadCouponBtn">
+          <span>儲存電子折價券圖片</span>
+        </button>
+        <button type="button" class="btn-secondary" id="nextCustomerBtn">
+          <span>下一位貴賓抽獎</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE LONG-PRESS IMAGE SAVE MODAL (LINE / iOS Safari 100% compatible) -->
+  <div class="modal-backdrop" id="imageSaveModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeImageSaveModal" aria-label="關閉">×</button>
+      <div class="result-badge">保存折價券</div>
+      <h3 style="font-family:var(--font-serif); color:var(--gold-light); font-size:19px; margin-bottom:6px;">長按下方圖片即可儲存至相簿</h3>
+      <p style="font-size:12.5px; color:var(--cream-muted);">適用 iPhone Safari、Android、LINE / FB 內建瀏覽器</p>
+      <img id="generatedCouponImg" class="save-img-preview" alt="阿官國際餐飲集團電子折價券" />
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="closeImageSaveBtn">完成返回</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN / SETTINGS MODAL (PASSWORD PROTECTED) -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-box wide">
+      <button type="button" class="modal-close" id="closeAdminModal" aria-label="關閉">×</button>
+      <h2 class="result-title" id="adminModalTitle" style="font-size:21px; margin-bottom:4px;">阿官抽獎後台管理</h2>
+      <p id="adminSubDesc" style="font-size:12.5px; color:var(--cream-muted);">可管理抽獎紀錄、自訂獎項與中獎機率，並設定「前幾次必中 / 中獎上限」規則。</p>
+
+      <!-- Password Gate -->
+      <div id="adminAuthGate" class="admin-lock-box">
+        <div class="form-group" style="text-align:left; margin-top:16px;">
+          <label class="form-label" for="adminPasswordInput">
+            <span>請輸入後台管理密碼</span>
+            <span class="form-hint">預設：akuan888</span>
+          </label>
+          <input type="password" id="adminPasswordInput" class="input-field" style="padding-left:14px;" placeholder="輸入管理密碼" enterkeyhint="go" />
+          <div class="field-error" id="adminAuthError"></div>
+        </div>
+        <button type="button" class="btn-primary btn-gold" id="adminLoginBtn">
+          <span>驗證並進入後台</span>
+        </button>
+      </div>
+
+      <!-- Authenticated Admin Content -->
+      <div id="adminMainPanel" style="display:none;">
+        <div class="admin-tabs">
+          <button type="button" class="tab-btn active" data-tab="historyPane">抽獎紀錄</button>
+          <button type="button" class="tab-btn" data-tab="prizesPane">獎項與機率</button>
+          <button type="button" class="tab-btn" data-tab="rulesPane">必中／上限規則與連線</button>
+        </div>
+
+        <!-- TAB 1: HISTORY -->
+        <div class="admin-pane active" id="historyPane">
+          <div class="stats-row" id="statsRow"></div>
+          <div class="rule-status-banner" id="ruleStatusBanner"></div>
+          <div class="history-table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>時間</th>
+                  <th>發票號碼</th>
+                  <th>手機號碼</th>
+                  <th>獎項結果</th>
+                  <th>核銷序號</th>
+                  <th>觸發規則</th>
+                </tr>
+              </thead>
+              <tbody id="historyTbody"></tbody>
+            </table>
+          </div>
+          <div class="admin-toolbar">
+            <div>
+              <button type="button" class="btn-secondary" id="refreshAdminBtn" style="margin-right:8px;">重新整理</button>
+              <button type="button" class="btn-secondary" id="clearHistoryBtn" style="border-color:rgba(255,110,110,0.45); color:#ff9d9d;">清除紀錄</button>
+            </div>
+            <button type="button" class="btn-primary btn-gold" id="exportCsvBtn" style="width:auto; padding:10px 18px; font-size:14px;">匯出 CSV 報表</button>
+          </div>
+        </div>
+
+        <!-- TAB 2: PRIZES & WEIGHTS -->
+        <div class="admin-pane" id="prizesPane">
+          <div id="prizesEditorList"></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-top:10px; font-size:13px; color:var(--gold-light);">
+            <button type="button" class="btn-secondary" id="addPrizeBtn" style="padding:8px 14px; font-size:13px;">＋ 新增獎項</button>
+            <span id="weightSumDisplay">啟用獎項權重總和：100</span>
+          </div>
+          <div class="admin-toolbar">
+            <button type="button" class="btn-secondary" id="resetDefaultPrizesBtn">恢復預設 5 獎項</button>
+            <button type="button" class="btn-primary btn-gold" id="savePrizesBtn" style="width:auto; padding:10px 22px; font-size:14px;">儲存獎項與機率</button>
+          </div>
+        </div>
+
+        <!-- TAB 3: GUARANTEE / CAP RULES & GAS CONNECTION -->
+        <div class="admin-pane" id="rulesPane">
+          <div class="rule-card">
+            <div class="rule-card-title">必中與中獎上限規則設定</div>
+            <div class="rule-card-desc">
+              優先順序：① 若已達「中獎上限」則一律抽出銘謝惠顧 → ② 否則若在「前幾次必中」內則保證抽出折價券 → ③ 否則依設定機率隨機抽選。
+            </div>
+
+            <div class="form-group" style="margin-bottom:12px;">
+              <label class="mini-label" for="ruleScopeSelect">規則計算範圍</label>
+              <select id="ruleScopeSelect" class="mini-select">
+                <option value="global">全活動累計（全部客人一起算：前 N 次必中／總送出 M 個獎後抽不中）</option>
+                <option value="phone">依手機號碼個別計算（每支手機前 N 次必中／該手機中 M 次後抽不中）</option>
+              </select>
+            </div>
+
+            <div class="rule-grid-2">
+              <div>
+                <label class="mini-label" for="guaranteedDrawsInput">前面幾次抽獎一定會中（填 0 = 關閉）</label>
+                <input type="number" min="0" max="9999" id="guaranteedDrawsInput" class="mini-input" value="3" />
+              </div>
+              <div>
+                <label class="mini-label" for="maxWinsInput">累計中獎幾次後一律抽不中（填 0 = 無上限）</label>
+                <input type="number" min="0" max="99999" id="maxWinsInput" class="mini-input" value="0" />
+              </div>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <div>
+              <div style="font-weight:600; color:var(--gold-light);">允許同一發票重複抽獎（測試用）</div>
+              <div style="font-size:11.5px; color:var(--cream-muted);">正式活動請關閉，避免同一發票重複兌獎</div>
+            </div>
+            <input type="checkbox" id="allowDuplicateToggle" />
+          </label>
+
+          <div class="rule-card">
+            <div class="rule-card-title">Google Apps Script 雲端試算表連線</div>
+            <div class="rule-card-desc">
+              貼上 Google Apps Script 部署後的網頁應用程式網址（<code>https://script.google.com/macros/s/.../exec</code>）。留空則使用本機瀏覽器預覽模式。
+            </div>
+            <input type="url" id="gasUrlInput" class="mini-input" placeholder="https://script.google.com/macros/s/xxxxx/exec" style="margin-bottom:8px;" />
+            <button type="button" class="btn-secondary" id="testGasUrlBtn" style="padding:7px 14px; font-size:12.5px;">測試 Google 試算表連線</button>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-card-title">變更後台管理密碼（選填）</div>
+            <input type="password" id="newAdminPwdInput" class="mini-input" placeholder="若不修改請留空" />
+          </div>
+
+          <div class="admin-toolbar">
+            <span style="font-size:12px; color:var(--cream-muted);">儲存後將立即同步至 Google 試算表</span>
+            <button type="button" class="btn-primary btn-gold" id="saveRulesBtn" style="width:auto; padding:10px 22px; font-size:14px;">儲存規則與設定</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===========================================================
+       * ★ 1. Google Apps Script 部署網址設定
+       *    請將部署完成的 GAS 網頁應用程式網址貼於下方引號內：
+       *    例如：const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycb.../exec";
+       * =========================================================== */
+      const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbz0P6bSovkwpR76zMBYxahmNgMFj8yoZUR2-btYnxQNKUiQ2NplL3lvLXoOnnh0KQAf/exec";
+
+      const STORAGE_GAS_URL_KEY = "akuan_gas_api_url_v2";
+      const STORAGE_LOCAL_HISTORY_KEY = "akuan_local_history_v2";
+      const STORAGE_LOCAL_CONFIG_KEY = "akuan_local_config_v2";
+
+      const DEFAULT_PRIZES = [
+        { id: "p100", label: "100元折價券", amount: 100, isWin: true,  weight: 5,  enabled: true, wheelSlots: 1 },
+        { id: "p50",  label: "50元折價券",  amount: 50,  isWin: true,  weight: 15, enabled: true, wheelSlots: 1 },
+        { id: "p30",  label: "30元折價券",  amount: 30,  isWin: true,  weight: 25, enabled: true, wheelSlots: 2 },
+        { id: "p20",  label: "20元折價券",  amount: 20,  isWin: true,  weight: 35, enabled: true, wheelSlots: 2 },
+        { id: "none", label: "銘謝惠顧",    amount: 0,   isWin: false, weight: 20, enabled: true, wheelSlots: 2 }
+      ];
+
+      const DEFAULT_RULES = {
+        ruleScope: "global",        // "global" | "phone"
+        guaranteedFirstDraws: 3,    // 前 N 次必中 (0=關閉)
+        maxWinsLimit: 0,            // 累計中獎 M 次後一律抽不中 (0=無上限)
+        allowDuplicate: false,
+        adminPassword: "akuan888"
+      };
+
+      // 輪盤配色組（動態套用到不同獎項）
+      const PALETTE_TOP   = { bg: ["#f9df97", "#d39b3d"], text: "#3b110f", subText: "#632018", accent: "#fff8dc", dot: "#f4cc70" };
+      const PALETTE_RED1  = { bg: ["#cf2a2f", "#92161b"], text: "#fff7df", subText: "#f9da94", accent: "#f9da94", dot: "#d63031" };
+      const PALETTE_RED2  = { bg: ["#b21f24", "#7b1115"], text: "#fff4d6", subText: "#f2cb80", accent: "#f2cb80", dot: "#9e1b1f" };
+      const PALETTE_IVORY = { bg: ["#fbf1dc", "#ead4ab"], text: "#7a1418", subText: "#9c4d24", accent: "#9e1b1f", dot: "#f5e4c3" };
+      const PALETTE_LOSE  = { bg: ["#483031", "#2d1a1b"], text: "#e6cfa8", subText: "rgba(230,207,168,0.7)", accent: "#c59d5f", dot: "#523a3b" };
+
+      /* ===========================================================
+       * 2. STATE
+       * =========================================================== */
+      function resolveInitialGasUrl() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var fromQuery = (params.get("api") || "").trim();
+          if (fromQuery) return fromQuery;
+        } catch (e) { /* ignore older browsers */ }
+        if (DEFAULT_GAS_API_URL && DEFAULT_GAS_API_URL.trim()) {
+          return DEFAULT_GAS_API_URL.trim();
+        }
+        try {
+          return (localStorage.getItem(STORAGE_GAS_URL_KEY) || "").trim();
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function loadLocalConfig() {
+        try {
+          var raw = localStorage.getItem(STORAGE_LOCAL_CONFIG_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            return {
+              prizes: Array.isArray(parsed.prizes) && parsed.prizes.length ? parsed.prizes : cloneObj(DEFAULT_PRIZES),
+              rules: Object.assign({}, DEFAULT_RULES, parsed.rules || {})
+            };
+          }
+        } catch (e) { /* ignore */ }
+        return { prizes: cloneObj(DEFAULT_PRIZES), rules: cloneObj(DEFAULT_RULES) };
+      }
+
+      function saveLocalConfig() {
+        try {
+          localStorage.setItem(STORAGE_LOCAL_CONFIG_KEY, JSON.stringify({
+            prizes: state.adminPrizes,
+            rules: state.rules
+          }));
+        } catch (e) { /* ignore */ }
+      }
+
+      function loadLocalHistory() {
+        try {
+          var raw = localStorage.getItem(STORAGE_LOCAL_HISTORY_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveLocalHistory() {
+        try {
+          localStorage.setItem(STORAGE_LOCAL_HISTORY_KEY, JSON.stringify(state.history));
+        } catch (e) { /* ignore */ }
+      }
+
+      function cloneObj(o) {
+        return JSON.parse(JSON.stringify(o));
+      }
+
+      var localCfg = loadLocalConfig();
+      var state = {
+        gasUrl: resolveInitialGasUrl(),
+        cloudConnected: false,
+        prizes: cloneObj(localCfg.prizes.filter(function (p) { return p.enabled !== false; })),
+        adminPrizes: cloneObj(localCfg.prizes),
+        rules: cloneObj(localCfg.rules),
+        history: loadLocalHistory(),
+        stats: { totalDraws: 0, totalWins: 0, totalAmount: 0 },
+        wheelSegments: [],
+        currentInvoice: "",
+        currentPhone: "",
+        currentRecord: null,
+        duplicateRecordRef: null,
+        activeModalRecord: null,
+        adminPasswordCache: "",
+        isSpinning: false,
+        hasSpunCurrent: false,
+        wheelRotation: 0,
+        soundEnabled: true,
+        bulbPhase: 0
+      };
+
+      /* ===========================================================
+       * 3. DOM REFERENCES
+       * =========================================================== */
+      var $ = function (id) { return document.getElementById(id); };
+
+      var connDot = $("connDot");
+      var connText = $("connText");
+      var entryScreen = $("entryScreen");
+      var wheelScreen = $("wheelScreen");
+      var stepInd1 = $("stepInd1");
+      var stepInd2 = $("stepInd2");
+      var stepInd3 = $("stepInd3");
+
+      var prizePreviewGrid = $("prizePreviewGrid");
+      var prizeLegendList = $("prizeLegendList");
+      var entryForm = $("entryForm");
+      var invoiceInput = $("invoiceInput");
+      var phoneInput = $("phoneInput");
+      var invoiceError = $("invoiceError");
+      var phoneError = $("phoneError");
+      var enterWheelBtn = $("enterWheelBtn");
+      var duplicateAlert = $("duplicateAlert");
+      var duplicateAlertText = $("duplicateAlertText");
+      var viewPrevResultBtn = $("viewPrevResultBtn");
+
+      var displayInvoice = $("displayInvoice");
+      var displayPhone = $("displayPhone");
+      var backToEntryBtn = $("backToEntryBtn");
+      var wheelStage = $("wheelStage");
+      var wheelCanvas = $("wheelCanvas");
+      var wheelPointer = $("wheelPointer");
+      var centerSpinBtn = $("centerSpinBtn");
+      var bigSpinBtn = $("bigSpinBtn");
+
+      var resultModal = $("resultModal");
+      var closeResultModal = $("closeResultModal");
+      var resultBadge = $("resultBadge");
+      var resultTitle = $("resultTitle");
+      var resultDesc = $("resultDesc");
+      var couponTicket = $("couponTicket");
+      var couponAmount = $("couponAmount");
+      var couponInvoice = $("couponInvoice");
+      var couponPhone = $("couponPhone");
+      var couponTime = $("couponTime");
+      var couponCode = $("couponCode");
+      var thanksBox = $("thanksBox");
+      var downloadCouponBtn = $("downloadCouponBtn");
+      var nextCustomerBtn = $("nextCustomerBtn");
+
+      var imageSaveModal = $("imageSaveModal");
+      var closeImageSaveModal = $("closeImageSaveModal");
+      var closeImageSaveBtn = $("closeImageSaveBtn");
+      var generatedCouponImg = $("generatedCouponImg");
+
+      var soundToggleBtn = $("soundToggleBtn");
+      var soundOnIcon = $("soundOnIcon");
+      var soundOffIcon = $("soundOffIcon");
+      var soundLabel = $("soundLabel");
+
+      var openAdminBtn = $("openAdminBtn");
+      var adminModal = $("adminModal");
+      var closeAdminModal = $("closeAdminModal");
+      var adminAuthGate = $("adminAuthGate");
+      var adminPasswordInput = $("adminPasswordInput");
+      var adminAuthError = $("adminAuthError");
+      var adminLoginBtn = $("adminLoginBtn");
+      var adminMainPanel = $("adminMainPanel");
+
+      var statsRow = $("statsRow");
+      var ruleStatusBanner = $("ruleStatusBanner");
+      var historyTbody = $("historyTbody");
+      var refreshAdminBtn = $("refreshAdminBtn");
+      var clearHistoryBtn = $("clearHistoryBtn");
+      var exportCsvBtn = $("exportCsvBtn");
+
+      var prizesEditorList = $("prizesEditorList");
+      var addPrizeBtn = $("addPrizeBtn");
+      var weightSumDisplay = $("weightSumDisplay");
+      var resetDefaultPrizesBtn = $("resetDefaultPrizesBtn");
+      var savePrizesBtn = $("savePrizesBtn");
+
+      var ruleScopeSelect = $("ruleScopeSelect");
+      var guaranteedDrawsInput = $("guaranteedDrawsInput");
+      var maxWinsInput = $("maxWinsInput");
+      var allowDuplicateToggle = $("allowDuplicateToggle");
+      var gasUrlInput = $("gasUrlInput");
+      var testGasUrlBtn = $("testGasUrlBtn");
+      var newAdminPwdInput = $("newAdminPwdInput");
+      var saveRulesBtn = $("saveRulesBtn");
+
+      var toastEl = $("toast");
+      var toastTimer = null;
+
+      /* ===========================================================
+       * 4. GOOGLE APPS SCRIPT API CLIENT (CORS-SAFE FOR ALL PHONES)
+       * =========================================================== */
+      function isCloudMode() {
+        return Boolean(state.gasUrl && /^https:\/\/script\.google\.com\//i.test(state.gasUrl));
+      }
+
+      function updateConnIndicator(connected, customText) {
+        state.cloudConnected = Boolean(connected);
+        if (isCloudMode()) {
+          connDot.classList.add("cloud");
+          connText.textContent = customText || (connected ? "Google 試算表已連線" : "Google 試算表連線中");
+        } else {
+          connDot.classList.remove("cloud");
+          connText.textContent = customText || "本機預覽模式";
+        }
+      }
+
+      // 使用 text/plain 送出 JSON，避免觸發瀏覽器 OPTIONS Preflight 造成 GAS CORS 失敗
+      function callGasApi(payload, customUrl) {
+        var targetUrl = customUrl || state.gasUrl;
+        return new Promise(function (resolve, reject) {
+          var settled = false;
+          var timer = setTimeout(function () {
+            if (!settled) {
+              settled = true;
+              reject(new Error("連線逾時，請確認網路訊號後重試"));
+            }
+          }, 20000);
+
+          fetch(targetUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            redirect: "follow"
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              return res.text();
+            })
+            .then(function (txt) {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              try {
+                resolve(JSON.parse(txt));
+              } catch (e) {
+                reject(new Error("後端回傳格式異常，請確認 GAS 已部署為「所有人可存取」"));
+              }
+            })
+            .catch(function (err) {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              reject(err);
+            });
+        });
+      }
+
+      async function syncPublicConfigFromCloud() {
+        if (!isCloudMode()) {
+          updateConnIndicator(false);
+          rebuildPrizeUI();
+          return;
+        }
+        updateConnIndicator(false, "同步試算表中⋯");
+        try {
+          var res = await callGasApi({ action: "getConfig" });
+          if (res && res.ok && Array.isArray(res.prizes) && res.prizes.length > 0) {
+            state.prizes = res.prizes;
+            state.rules.allowDuplicate = Boolean(res.allowDuplicate);
+            updateConnIndicator(true, "Google 試算表已連線");
+            rebuildPrizeUI();
+          } else {
+            updateConnIndicator(false, "雲端設定讀取異常");
+          }
+        } catch (err) {
+          updateConnIndicator(false, "無法連線試算表");
+          showToast("提醒：" + (err.message || "無法連線 Google 試算表"));
+        }
+      }
+
+      /* ===========================================================
+       * 5. WEB AUDIO (iOS Safari Gesture-Safe)
+       * =========================================================== */
+      var audioCtx = null;
+
+      function unlockAudioSync() {
+        if (!state.soundEnabled) return null;
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          // Silent 1-sample buffer unlocks iOS Safari Web Audio reliably
+          if (audioCtx) {
+            var buf = audioCtx.createBuffer(1, 1, 22050);
+            var src = audioCtx.createBufferSource();
+            src.buffer = buf;
+            src.connect(audioCtx.destination);
+            src.start(0);
+          }
+        } catch (e) { /* ignore */ }
+        return audioCtx;
+      }
+
+      function playTickSound(speedFactor) {
+        if (!state.soundEnabled || !audioCtx) return;
+        try {
+          var now = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(660 + (speedFactor || 0.5) * 240, now);
+          osc.frequency.exponentialRampToValueAtTime(210, now + 0.032);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.042);
+        } catch (e) { /* ignore */ }
+      }
+
+      function playWinFanfare(isTopPrize) {
+        if (!state.soundEnabled || !audioCtx) return;
+        try {
+          var now = audioCtx.currentTime;
+          var notes = isTopPrize ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach(function (freq, idx) {
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = "sine";
+            var start = now + idx * 0.09;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.14, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.52);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 0.56);
+          });
+        } catch (e) { /* ignore */ }
+      }
+
+      function playSoftThanksTone() {
+        if (!state.soundEnabled || !audioCtx) return;
+        try {
+          var now = audioCtx.currentTime;
+          [440, 392].forEach(function (freq, idx) {
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = "sine";
+            var start = now + idx * 0.16;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.09, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.34);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 0.38);
+          });
+        } catch (e) { /* ignore */ }
+      }
+
+      /* ===========================================================
+       * 6. HELPERS & VALIDATION
+       * =========================================================== */
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function normalizeInvoice(val) {
+        var cleaned = String(val || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (cleaned.length <= 2) return cleaned;
+        return cleaned.slice(0, 2) + "-" + cleaned.slice(2, 10);
+      }
+
+      function validateInvoice(val) {
+        return /^[A-Z]{2}\d{8}$/.test(String(val || "").toUpperCase().replace(/[^A-Z0-9]/g, ""));
+      }
+
+      function formatPhone(val) {
+        var digits = String(val || "").replace(/\D/g, "").slice(0, 10);
+        if (digits.length <= 4) return digits;
+        if (digits.length <= 7) return digits.slice(0, 4) + "-" + digits.slice(4);
+        return digits.slice(0, 4) + "-" + digits.slice(4, 7) + "-" + digits.slice(7);
+      }
+
+      function validatePhone(val) {
+        return /^09\d{8}$/.test(String(val || "").replace(/\D/g, ""));
+      }
+
+      function maskPhone(phoneStr) {
+        var d = String(phoneStr || "").replace(/\D/g, "");
+        if (d.length !== 10) return phoneStr;
+        return d.slice(0, 4) + "-***-" + d.slice(7);
+      }
+
+      function formatDateTime(date) {
+        var d = date || new Date();
+        var pad = function (n) { return String(n).length < 2 ? "0" + n : String(n); };
+        return d.getFullYear() + "/" + pad(d.getMonth() + 1) + "/" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      }
+
+      function generateVoucherCode(amount) {
+        var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        var rand = "";
+        for (var i = 0; i < 6; i++) {
+          rand += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return "AK-" + amount + "-" + rand;
+      }
+
+      function setStep(step) {
+        [stepInd1, stepInd2, stepInd3].forEach(function (el, idx) {
+          var num = idx + 1;
+          el.classList.remove("active", "done");
+          if (num < step) el.classList.add("done");
+          else if (num === step) el.classList.add("active");
+        });
+      }
+
+      /* ===========================================================
+       * 7. DYNAMIC WHEEL SEGMENTS & PRIZE DISPLAY BUILDER
+       * =========================================================== */
+      function getPaletteForPrize(prize, winIndex) {
+        if (!prize.isWin) return PALETTE_LOSE;
+        if (winIndex === 0) return PALETTE_TOP;
+        var winPalettes = [PALETTE_RED1, PALETTE_RED2, PALETTE_IVORY];
+        return winPalettes[(winIndex - 1) % winPalettes.length];
+      }
+
+      function splitPrizeLabel(prize) {
+        if (!prize.isWin) {
+          return { title: prize.label.slice(0, 4), sub: "感謝光臨" };
+        }
+        if (prize.amount > 0 && prize.label.indexOf("折價券") !== -1) {
+          return { title: prize.amount + "元", sub: "折價券" };
+        }
+        if (prize.label.length > 4) {
+          return { title: prize.label.slice(0, 4), sub: prize.label.slice(4, 8) };
+        }
+        return { title: prize.label, sub: prize.amount > 0 ? ("$" + prize.amount) : "好禮" };
+      }
+
+      function rebuildPrizeUI() {
+        var active = state.prizes.filter(function (p) { return p.enabled !== false; });
+        if (active.length === 0) active = cloneObj(DEFAULT_PRIZES);
+
+        // Sort winning prizes descending by amount for visual hierarchy
+        var winList = active.filter(function (p) { return p.isWin; }).sort(function (a, b) { return (b.amount || 0) - (a.amount || 0); });
+        var loseList = active.filter(function (p) { return !p.isWin; });
+        var ordered = winList.concat(loseList);
+
+        // Assign palette map
+        var paletteMap = {};
+        winList.forEach(function (p, idx) { paletteMap[p.id] = getPaletteForPrize(p, idx); });
+        loseList.forEach(function (p) { paletteMap[p.id] = PALETTE_LOSE; });
+
+        // 1. Step 1 Prize Chips (winning prizes)
+        prizePreviewGrid.innerHTML = winList.slice(0, 4).map(function (p, idx) {
+          var amtText = p.amount > 0 ? ("$" + p.amount) : p.label.slice(0, 3);
+          var lblText = p.amount > 0 ? "折價券" : "精選好禮";
+          return (
+            '<div class="prize-chip' + (idx === 0 ? " featured" : "") + '">' +
+              '<span class="amt">' + escapeHtml(amtText) + "</span>" +
+              '<span class="lbl">' + escapeHtml(lblText) + "</span>" +
+            "</div>"
+          );
+        }).join("");
+
+        // 2. Step 2 Side Legend
+        var rankNames = ["頭獎", "貳獎", "參獎", "好禮獎"];
+        prizeLegendList.innerHTML = ordered.map(function (p, idx) {
+          var pal = paletteMap[p.id] || PALETTE_RED1;
+          var isTop = p.isWin && idx === 0;
+          var tag = p.isWin ? (rankNames[idx] || "好禮") : "感謝光臨";
+          return (
+            '<li class="' + (isTop ? "top-prize" : "") + '">' +
+              '<span class="left">' +
+                '<span class="prize-dot" style="background:' + pal.dot + ';"></span>' +
+                "<span>" + escapeHtml(p.label) + "</span>" +
+              "</span>" +
+              '<span class="prize-tag' + (p.isWin ? "" : " muted") + '">' + tag + "</span>" +
+            "</li>"
+          );
+        }).join("");
+
+        // 3. Build interleaved wheel segments so identical prizes don't sit next to each other
+        var buckets = ordered.map(function (p, idx) {
+          var slots = Math.max(1, Math.min(4, Math.floor(Number(p.wheelSlots) || 1)));
+          var pal = paletteMap[p.id] || PALETTE_RED1;
+          var split = splitPrizeLabel(p);
+          return {
+            remaining: slots,
+            item: {
+              prizeId: p.id,
+              title: split.title,
+              sub: split.sub,
+              isTop: p.isWin && idx === 0,
+              isWin: p.isWin,
+              bg: pal.bg,
+              text: pal.text,
+              subText: pal.subText,
+              accent: pal.accent
+            }
+          };
+        });
+
+        var segments = [];
+        var safety = 0;
+        while (safety < 32) {
+          safety++;
+          var added = false;
+          for (var b = 0; b < buckets.length; b++) {
+            if (buckets[b].remaining > 0) {
+              segments.push(buckets[b].item);
+              buckets[b].remaining--;
+              added = true;
+            }
+          }
+          if (!added) break;
+        }
+        state.wheelSegments = segments;
+
+        if (wheelScreen.classList.contains("active")) {
+          resizeWheelCanvas();
+          drawWheel();
+        }
+      }
+
+      /* ===========================================================
+       * 8. LOCAL FALLBACK ENGINE (MIRRORS Code.gs RULES 1:1)
+       * =========================================================== */
+      function runLocalDraw(invoice, phone) {
+        var active = state.adminPrizes.filter(function (p) { return p.enabled !== false; });
+        var rules = state.rules;
+
+        if (!rules.allowDuplicate) {
+          for (var i = 0; i < state.history.length; i++) {
+            if (state.history[i].invoice === invoice) {
+              return { ok: false, duplicate: true, error: "此發票號碼已參加過抽獎", existingRecord: state.history[i] };
+            }
+          }
+        }
+
+        var winPrizes = active.filter(function (p) { return p.isWin && p.weight > 0; });
+        if (winPrizes.length === 0) winPrizes = active.filter(function (p) { return p.isWin; });
+        var losePrizes = active.filter(function (p) { return !p.isWin; });
+        var fallbackLose = losePrizes.length > 0 ? losePrizes[0] : { id: "none", label: "銘謝惠顧", amount: 0, isWin: false, weight: 0 };
+
+        var relevant = (rules.ruleScope === "phone")
+          ? state.history.filter(function (r) { return r.phone === phone; })
+          : state.history;
+
+        var pastDrawsCount = relevant.length;
+        var pastWinsCount = relevant.filter(function (r) { return r.isWin; }).length;
+        var scopeLabel = (rules.ruleScope === "phone") ? "單一手機" : "全活動";
+
+        var chosen = null;
+        var ruleNote = "一般機率抽選";
+
+        if (rules.maxWinsLimit > 0 && pastWinsCount >= rules.maxWinsLimit) {
+          chosen = fallbackLose;
+          ruleNote = scopeLabel + "已達中獎上限(" + rules.maxWinsLimit + "次)強制未中";
+        } else if (rules.guaranteedFirstDraws > 0 && pastDrawsCount < rules.guaranteedFirstDraws && winPrizes.length > 0) {
+          chosen = pickWeightedLocal(winPrizes);
+          ruleNote = scopeLabel + "前" + rules.guaranteedFirstDraws + "次必中(第" + (pastDrawsCount + 1) + "次)";
+        } else {
+          chosen = pickWeightedLocal(active);
+        }
+
+        var record = {
+          seq: state.history.length + 1,
+          time: formatDateTime(new Date()),
+          invoice: invoice,
+          phone: phone,
+          prizeId: chosen.id,
+          prizeLabel: chosen.label,
+          amount: chosen.amount || 0,
+          isWin: Boolean(chosen.isWin),
+          code: chosen.isWin ? generateVoucherCode(chosen.amount || 0) : "-",
+          ruleNote: ruleNote
+        };
+
+        state.history.unshift(record);
+        saveLocalHistory();
+        return { ok: true, record: record };
+      }
+
+      function pickWeightedLocal(candidates) {
+        var total = candidates.reduce(function (s, c) { return s + Math.max(0, Number(c.weight) || 0); }, 0);
+        if (total <= 0) return candidates[Math.floor(Math.random() * candidates.length)];
+        var r = Math.random() * total;
+        for (var i = 0; i < candidates.length; i++) {
+          r -= Math.max(0, Number(candidates[i].weight) || 0);
+          if (r <= 0) return candidates[i];
+        }
+        return candidates[candidates.length - 1];
+      }
+
+      /* ===========================================================
+       * 9. ENTRY FORM HANDLERS
+       * =========================================================== */
+      invoiceInput.addEventListener("input", function () {
+        invoiceInput.value = normalizeInvoice(invoiceInput.value);
+        invoiceInput.classList.remove("error");
+        invoiceError.textContent = "";
+        duplicateAlert.classList.remove("show");
+      });
+
+      phoneInput.addEventListener("input", function () {
+        phoneInput.value = formatPhone(phoneInput.value);
+        phoneInput.classList.remove("error");
+        phoneError.textContent = "";
+      });
+
+      entryForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        unlockAudioSync();
+
+        var invFormatted = normalizeInvoice(invoiceInput.value);
+        var phoneFormatted = formatPhone(phoneInput.value);
+        invoiceInput.value = invFormatted;
+        phoneInput.value = phoneFormatted;
+
+        var valid = true;
+        if (!validateInvoice(invFormatted)) {
+          invoiceInput.classList.add("error");
+          invoiceError.textContent = "請輸入正確發票號碼（2 碼英文字母 + 8 碼數字，如 AB-12345678）";
+          valid = false;
+        }
+        if (!validatePhone(phoneFormatted)) {
+          phoneInput.classList.add("error");
+          phoneError.textContent = "請輸入正確台灣手機號碼（09 開頭共 10 碼，如 0912-345-678）";
+          valid = false;
+        }
+        if (!valid) return;
+
+        // Blur active input so mobile keyboard closes cleanly before showing wheel
+        if (document.activeElement && document.activeElement.blur) {
+          document.activeElement.blur();
+        }
+
+        // Check duplicate invoice (Cloud or Local)
+        if (isCloudMode()) {
+          enterWheelBtn.disabled = true;
+          enterWheelBtn.innerHTML = '<span class="spinner"></span><span>驗證發票中⋯</span>';
+          try {
+            var chk = await callGasApi({ action: "checkInvoice", invoice: invFormatted, phone: phoneFormatted });
+            if (!chk.ok) {
+              showToast(chk.error || "發票驗證失敗");
+              return;
+            }
+            if (chk.duplicate && chk.existingRecord) {
+              showDuplicateNotice(chk.existingRecord);
+              return;
+            }
+          } catch (err) {
+            showToast("連線失敗：" + (err.message || "請稍後再試"));
+            return;
+          } finally {
+            enterWheelBtn.disabled = false;
+            enterWheelBtn.innerHTML = '<span>進入抽獎輪盤</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+          }
+        } else if (!state.rules.allowDuplicate) {
+          var existing = state.history.find(function (item) { return item.invoice === invFormatted; });
+          if (existing) {
+            showDuplicateNotice(existing);
+            return;
+          }
+        }
+
+        // Move to Wheel Screen
+        state.currentInvoice = invFormatted;
+        state.currentPhone = phoneFormatted;
+        state.hasSpunCurrent = false;
+        state.currentRecord = null;
+
+        displayInvoice.textContent = state.currentInvoice;
+        displayPhone.textContent = maskPhone(state.currentPhone);
+        updateSpinButtons();
+
+        entryScreen.classList.remove("active");
+        wheelScreen.classList.add("active");
+        setStep(2);
+        resizeWheelCanvas();
+        drawWheel();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      function showDuplicateNotice(rec) {
+        state.duplicateRecordRef = rec;
+        duplicateAlertText.textContent = "發票號碼 " + rec.invoice + " 已於 " + rec.time + " 參加過抽獎（結果：" + rec.prizeLabel + "）。";
+        duplicateAlert.classList.add("show");
+      }
+
+      viewPrevResultBtn.addEventListener("click", function () {
+        if (state.duplicateRecordRef) {
+          showResultModal(state.duplicateRecordRef, false);
+        }
+      });
+
+      backToEntryBtn.addEventListener("click", function () {
+        if (state.isSpinning) return;
+        returnToEntry(state.hasSpunCurrent);
+      });
+
+      function returnToEntry(clearInputs) {
+        wheelScreen.classList.remove("active");
+        entryScreen.classList.add("active");
+        setStep(1);
+        duplicateAlert.classList.remove("show");
+        if (clearInputs) {
+          state.currentRecord = null;
+          state.hasSpunCurrent = false;
+          invoiceInput.value = "";
+          phoneInput.value = "";
+          invoiceError.textContent = "";
+          phoneError.textContent = "";
+          invoiceInput.classList.remove("error");
+          phoneInput.classList.remove("error");
+        }
+      }
+
+      /* ===========================================================
+       * 10. HIGH-DPI LUXURY WHEEL CANVAS RENDERER
+       * =========================================================== */
+      var wCtx = wheelCanvas.getContext("2d");
+      var POINTER_ANGLE = Math.PI * 1.5;
+
+      function resizeWheelCanvas() {
+        var rect = wheelStage.getBoundingClientRect();
+        var size = Math.max(260, Math.round(rect.width || 340));
+        // Cap DPR at 2 to prevent iOS Safari canvas memory crashes on high-DPR phones
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        wheelCanvas.width = Math.round(size * dpr);
+        wheelCanvas.height = Math.round(size * dpr);
+        wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawWheel() {
+        var segments = state.wheelSegments;
+        if (!segments || segments.length === 0) return;
+
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var size = wheelCanvas.width / dpr;
+        var cx = size / 2;
+        var cy = size / 2;
+        var outerR = size / 2 - 4;
+        var rimThickness = size * 0.068;
+        var wheelR = outerR - rimThickness;
+        var numSeg = segments.length;
+        var sliceAngle = (Math.PI * 2) / numSeg;
+
+        wCtx.clearRect(0, 0, size, size);
+
+        // Outer metallic gold rim
+        var rimGrad = wCtx.createLinearGradient(0, 0, size, size);
+        rimGrad.addColorStop(0, "#f5d487");
+        rimGrad.addColorStop(0.28, "#b7822c");
+        rimGrad.addColorStop(0.52, "#fce5a8");
+        rimGrad.addColorStop(0.78, "#9d6a1f");
+        rimGrad.addColorStop(1, "#e7be69");
+
+        wCtx.beginPath();
+        wCtx.arc(cx, cy, outerR, 0, Math.PI * 2);
+        wCtx.fillStyle = rimGrad;
+        wCtx.fill();
+
+        wCtx.beginPath();
+        wCtx.arc(cx, cy, outerR - 4.5, 0, Math.PI * 2);
+        wCtx.fillStyle = "#4c0d11";
+        wCtx.fill();
+
+        wCtx.beginPath();
+        wCtx.arc(cx, cy, wheelR + 3.5, 0, Math.PI * 2);
+        wCtx.fillStyle = "#e3b760";
+        wCtx.fill();
+
+        // Marquee LED dots
+        var bulbCount = 24;
+        var bulbRingR = outerR - rimThickness * 0.48;
+        for (var b = 0; b < bulbCount; b++) {
+          var bAngle = (b / bulbCount) * Math.PI * 2;
+          var bx = cx + Math.cos(bAngle) * bulbRingR;
+          var by = cy + Math.sin(bAngle) * bulbRingR;
+          var isLit = (b + state.bulbPhase) % 2 === 0;
+          wCtx.beginPath();
+          wCtx.arc(bx, by, size * 0.0115, 0, Math.PI * 2);
+          wCtx.fillStyle = isLit ? "#fff8d6" : "rgba(223, 179, 101, 0.35)";
+          wCtx.fill();
+        }
+
+        // Wedges
+        wCtx.save();
+        wCtx.translate(cx, cy);
+        wCtx.rotate(state.wheelRotation);
+
+        var scaleFactor = numSeg > 8 ? (8 / numSeg) : 1;
+
+        for (var i = 0; i < numSeg; i++) {
+          var seg = segments[i];
+          var startAngle = i * sliceAngle;
+          var endAngle = startAngle + sliceAngle;
+          var midAngle = startAngle + sliceAngle / 2;
+
+          var grad = wCtx.createRadialGradient(0, 0, wheelR * 0.14, 0, 0, wheelR);
+          grad.addColorStop(0, seg.bg[0]);
+          grad.addColorStop(1, seg.bg[1]);
+
+          wCtx.beginPath();
+          wCtx.moveTo(0, 0);
+          wCtx.arc(0, 0, wheelR, startAngle, endAngle);
+          wCtx.closePath();
+          wCtx.fillStyle = grad;
+          wCtx.fill();
+
+          wCtx.strokeStyle = "rgba(246, 215, 145, 0.72)";
+          wCtx.lineWidth = 1.6;
+          wCtx.stroke();
+
+          // Text
+          wCtx.save();
+          wCtx.rotate(midAngle);
+          wCtx.textAlign = "center";
+          wCtx.textBaseline = "middle";
+          wCtx.translate(wheelR * 0.64, 0);
+          wCtx.rotate(Math.PI / 2);
+
+          var mainFontSize = (seg.title.length >= 4 ? size * 0.043 : size * 0.056) * scaleFactor;
+          var subFontSize = size * 0.03 * scaleFactor;
+
+          wCtx.font = "900 " + mainFontSize + 'px "Noto Serif TC", "Microsoft JhengHei", serif';
+          wCtx.fillStyle = seg.text;
+          wCtx.fillText(seg.title, 0, -subFontSize * 0.5);
+
+          wCtx.font = "700 " + subFontSize + 'px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+          wCtx.fillStyle = seg.subText;
+          wCtx.fillText(seg.sub, 0, mainFontSize * 0.55);
+
+          if (seg.isTop) {
+            wCtx.font = "700 " + (size * 0.026 * scaleFactor) + "px sans-serif";
+            wCtx.fillStyle = "#8a1317";
+            wCtx.fillText("★ 頭獎 ★", 0, -mainFontSize * 1.12);
+          }
+          wCtx.restore();
+
+          // Peg dot
+          var pegX = Math.cos(startAngle) * (wheelR - 5);
+          var pegY = Math.sin(startAngle) * (wheelR - 5);
+          wCtx.beginPath();
+          wCtx.arc(pegX, pegY, size * 0.0095, 0, Math.PI * 2);
+          wCtx.fillStyle = "#fff3cc";
+          wCtx.fill();
+        }
+
+        // Hub shadow
+        var hubShadow = wCtx.createRadialGradient(0, 0, wheelR * 0.2, 0, 0, wheelR * 0.34);
+        hubShadow.addColorStop(0, "rgba(0,0,0,0.42)");
+        hubShadow.addColorStop(1, "rgba(0,0,0,0)");
+        wCtx.beginPath();
+        wCtx.arc(0, 0, wheelR * 0.34, 0, Math.PI * 2);
+        wCtx.fillStyle = hubShadow;
+        wCtx.fill();
+
+        wCtx.restore();
+      }
+
+      setInterval(function () {
+        if (!wheelScreen.classList.contains("active")) return;
+        state.bulbPhase = (state.bulbPhase + 1) % 2;
+        if (!state.isSpinning) drawWheel();
+      }, 540);
+
+      /* ===========================================================
+       * 11. ANTICIPATION SPIN + SERVER-AUTHORITATIVE DECELERATION
+       * =========================================================== */
+      function getSegmentIndexAtPointer(rotation) {
+        var numSeg = state.wheelSegments.length || 1;
+        var sliceAngle = (Math.PI * 2) / numSeg;
+        var twoPi = Math.PI * 2;
+        var alpha = (((POINTER_ANGLE - rotation) % twoPi) + twoPi) % twoPi;
+        return Math.floor(alpha / sliceAngle) % numSeg;
+      }
+
+      function updateSpinButtons() {
+        var disabled = state.isSpinning || state.hasSpunCurrent;
+        centerSpinBtn.disabled = disabled;
+        bigSpinBtn.disabled = disabled;
+        backToEntryBtn.disabled = state.isSpinning;
+
+        if (state.isSpinning) {
+          bigSpinBtn.innerHTML = '<span class="spinner"></span><span>幸運轉動中⋯</span>';
+        } else if (state.hasSpunCurrent) {
+          bigSpinBtn.innerHTML = "<span>查看本次抽獎結果</span>";
+          bigSpinBtn.disabled = false;
+        } else {
+          bigSpinBtn.innerHTML = "<span>立即轉動幸運輪盤</span>";
+        }
+      }
+
+      async function triggerSpin() {
+        if (state.isSpinning) return;
+        if (state.hasSpunCurrent && state.currentRecord) {
+          showResultModal(state.currentRecord, false);
+          return;
+        }
+
+        // Must unlock iOS audio synchronously inside click handler
+        unlockAudioSync();
+
+        state.isSpinning = true;
+        updateSpinButtons();
+
+        // Phase 1: Immediate anticipation spin while waiting for Google Apps Script response
+        var apiDone = false;
+        var apiResult = null;
+        var apiError = null;
+        var lastTickTime = performance.now();
+        var lastSegIdx = getSegmentIndexAtPointer(state.wheelRotation);
+        var ptrTimer = null;
+
+        function bumpPointer(speedFactor) {
+          playTickSound(speedFactor);
+          wheelPointer.classList.add("tick");
+          clearTimeout(ptrTimer);
+          ptrTimer = setTimeout(function () { wheelPointer.classList.remove("tick"); }, 60);
+        }
+
+        // Fire API request (or local fallback) in parallel with anticipation spin
+        var drawPromise = isCloudMode()
+          ? callGasApi({ action: "draw", invoice: state.currentInvoice, phone: state.currentPhone })
+          : new Promise(function (resolve) {
+              setTimeout(function () {
+                resolve(runLocalDraw(state.currentInvoice, state.currentPhone));
+              }, 260);
+            });
+
+        drawPromise
+          .then(function (res) { apiResult = res; apiDone = true; })
+          .catch(function (err) { apiError = err; apiDone = true; });
+
+        var spinStartTime = performance.now();
+
+        function preSpinLoop(now) {
+          var dt = Math.min(0.05, (now - lastTickTime) / 1000);
+          lastTickTime = now;
+          state.wheelRotation += dt * 9.5; // Smooth fast spin while waiting
+          state.bulbPhase = Math.floor((now - spinStartTime) / 110) % 2;
+          drawWheel();
+
+          var segIdx = getSegmentIndexAtPointer(state.wheelRotation);
+          if (segIdx !== lastSegIdx) {
+            lastSegIdx = segIdx;
+            bumpPointer(0.95);
+          }
+
+          if (!apiDone) {
+            requestAnimationFrame(preSpinLoop);
+            return;
+          }
+
+          // Handle API error or duplicate
+          if (apiError || !apiResult || !apiResult.ok) {
+            state.isSpinning = false;
+            wheelPointer.classList.remove("tick");
+            updateSpinButtons();
+            if (apiResult && apiResult.duplicate && apiResult.existingRecord) {
+              showToast("此發票已抽過獎，為您顯示原結果");
+              state.hasSpunCurrent = true;
+              state.currentRecord = apiResult.existingRecord;
+              updateSpinButtons();
+              showResultModal(apiResult.existingRecord, false);
+            } else {
+              showToast((apiResult && apiResult.error) || (apiError && apiError.message) || "連線異常，請再按一次重試");
+            }
+            return;
+          }
+
+          // Phase 2: Decelerate seamlessly onto the EXACT server-determined prize wedge
+          var record = apiResult.record;
+          var segments = state.wheelSegments;
+          var numSeg = segments.length;
+          var sliceAngle = (Math.PI * 2) / numSeg;
+
+          var matchingIndices = [];
+          for (var i = 0; i < numSeg; i++) {
+            if (segments[i].prizeId === record.prizeId) matchingIndices.push(i);
+          }
+          // Fallback match by win/lose if admin edited prize list mid-session
+          if (matchingIndices.length === 0) {
+            for (var j = 0; j < numSeg; j++) {
+              if (Boolean(segments[j].isWin) === Boolean(record.isWin)) matchingIndices.push(j);
+            }
+          }
+          if (matchingIndices.length === 0) matchingIndices.push(0);
+
+          var targetIdx = matchingIndices[Math.floor(Math.random() * matchingIndices.length)];
+          var twoPi = Math.PI * 2;
+          var safeJitter = (Math.random() - 0.5) * sliceAngle * 0.56;
+          var targetMod = (((POINTER_ANGLE - (targetIdx + 0.5) * sliceAngle - safeJitter) % twoPi) + twoPi) % twoPi;
+          var curMod = (((state.wheelRotation % twoPi) + twoPi) % twoPi);
+          var delta = (((targetMod - curMod) % twoPi) + twoPi) % twoPi;
+
+          var fullSpins = 5 + Math.floor(Math.random() * 2);
+          var decelStartRot = state.wheelRotation;
+          var totalTravel = fullSpins * twoPi + delta;
+          var decelDuration = 4600 + Math.random() * 500;
+          var decelStartTime = performance.now();
+
+          function decelLoop(tNow) {
+            var elapsed = tNow - decelStartTime;
+            var progress = Math.min(1, elapsed / decelDuration);
+            var eased = 1 - Math.pow(1 - progress, 4.2);
+            state.wheelRotation = decelStartRot + totalTravel * eased;
+            state.bulbPhase = Math.floor(elapsed / 130) % 2;
+            drawWheel();
+
+            var sIdx = getSegmentIndexAtPointer(state.wheelRotation);
+            if (sIdx !== lastSegIdx) {
+              lastSegIdx = sIdx;
+              bumpPointer(1 - progress);
+            }
+
+            if (progress < 1) {
+              requestAnimationFrame(decelLoop);
+            } else {
+              state.wheelRotation = decelStartRot + totalTravel;
+              state.isSpinning = false;
+              state.hasSpunCurrent = true;
+              state.currentRecord = record;
+              wheelPointer.classList.remove("tick");
+              drawWheel();
+              updateSpinButtons();
+              setStep(3);
+
+              setTimeout(function () {
+                showResultModal(record, true);
+              }, 300);
+            }
+          }
+
+          requestAnimationFrame(decelLoop);
+        }
+
+        requestAnimationFrame(preSpinLoop);
+      }
+
+      centerSpinBtn.addEventListener("click", triggerSpin);
+      bigSpinBtn.addEventListener("click", triggerSpin);
+
+      /* ===========================================================
+       * 12. RESULT MODAL & UNIVERSAL MOBILE COUPON SAVING
+       * =========================================================== */
+      function showResultModal(record, withEffects) {
+        state.activeModalRecord = record;
+        resultBadge.textContent = record.isWin ? (record.amount >= 100 ? "恭喜獲得頭獎" : "恭喜中獎") : "感謝光臨";
+
+        if (record.isWin) {
+          resultTitle.textContent = "獲得 " + record.prizeLabel;
+          resultDesc.textContent = "感謝您蒞臨阿官國際餐飲集團！請保存下方電子折價券，於下次消費結帳時出示給門市人員核銷。";
+          couponTicket.style.display = "block";
+          thanksBox.style.display = "none";
+          downloadCouponBtn.style.display = "inline-flex";
+
+          couponAmount.innerHTML = record.amount > 0
+            ? ("NT$ " + escapeHtml(record.amount) + "<span>元</span>")
+            : escapeHtml(record.prizeLabel);
+          couponInvoice.textContent = record.invoice;
+          couponPhone.textContent = maskPhone(record.phone);
+          couponTime.textContent = record.time;
+          couponCode.textContent = record.code;
+
+          if (withEffects) {
+            playWinFanfare(record.amount >= 100);
+            launchConfetti(record.amount >= 100 ? 130 : 75);
+          }
+        } else {
+          resultTitle.textContent = record.prizeLabel || "銘謝惠顧";
+          resultDesc.textContent = "感謝您對阿官國際餐飲集團的支持，期待下次再次為您奉上暖心佳餚！";
+          couponTicket.style.display = "none";
+          thanksBox.style.display = "flex";
+          downloadCouponBtn.style.display = "none";
+
+          if (withEffects) playSoftThanksTone();
+        }
+
+        resultModal.classList.add("open");
+      }
+
+      closeResultModal.addEventListener("click", function () { resultModal.classList.remove("open"); });
+      resultModal.addEventListener("click", function (e) { if (e.target === resultModal) resultModal.classList.remove("open"); });
+
+      nextCustomerBtn.addEventListener("click", function () {
+        resultModal.classList.remove("open");
+        returnToEntry(true);
+      });
+
+      function buildCouponCanvas(rec) {
+        var c = document.createElement("canvas");
+        c.width = 960;
+        c.height = 560;
+        var ctx = c.getContext("2d");
+
+        var bgGrad = ctx.createLinearGradient(0, 0, 960, 560);
+        bgGrad.addColorStop(0, "#3b1214");
+        bgGrad.addColorStop(1, "#1e090a");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 960, 560);
+
+        roundRect(ctx, 44, 44, 872, 472, 24);
+        var cardGrad = ctx.createLinearGradient(44, 44, 916, 516);
+        cardGrad.addColorStop(0, "#fffbf2");
+        cardGrad.addColorStop(1, "#f3e1bc");
+        ctx.fillStyle = cardGrad;
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "#d5a147";
+        ctx.stroke();
+
+        roundRect(ctx, 58, 58, 844, 444, 16);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "rgba(158, 27, 31, 0.28)";
+        ctx.stroke();
+
+        ctx.fillStyle = "#9e1b1f";
+        ctx.fillRect(58, 58, 844, 78);
+        ctx.fillStyle = "#fae0a2";
+        ctx.font = '700 28px "Noto Serif TC", "Microsoft JhengHei", serif';
+        ctx.textAlign = "center";
+        ctx.fillText("阿官國際餐飲集團｜消費抽獎電子折價券", 480, 108);
+
+        ctx.fillStyle = "#9e1b1f";
+        ctx.font = '900 90px "Noto Serif TC", "Microsoft JhengHei", serif';
+        var bigText = rec.amount > 0 ? ("NT$ " + rec.amount + " 元") : rec.prizeLabel;
+        ctx.fillText(bigText, 480, 246);
+
+        ctx.fillStyle = "#7a4d2c";
+        ctx.font = '600 22px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+        ctx.fillText("結帳出示本電子折價券即可核銷使用", 480, 294);
+
+        ctx.save();
+        ctx.setLineDash([10, 8]);
+        ctx.strokeStyle = "rgba(158, 27, 31, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(92, 330);
+        ctx.lineTo(868, 330);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#6c4838";
+        ctx.font = '500 20px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+        ctx.fillText("發票號碼：" + rec.invoice, 104, 382);
+        ctx.fillText("登記手機：" + maskPhone(rec.phone), 104, 422);
+        ctx.fillText("開立時間：" + rec.time, 104, 462);
+
+        roundRect(ctx, 540, 362, 320, 108, 14);
+        ctx.fillStyle = "rgba(158, 27, 31, 0.09)";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(158, 27, 31, 0.35)";
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#7a4d2c";
+        ctx.font = '600 18px "Noto Sans TC", sans-serif';
+        ctx.fillText("專屬核銷序號", 700, 398);
+
+        ctx.fillStyle = "#8d1a1f";
+        ctx.font = "700 28px Consolas, Menlo, monospace";
+        ctx.fillText(rec.code, 700, 444);
+
+        return c;
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function isMobileOrInAppBrowser() {
+        var ua = navigator.userAgent || "";
+        return /iPhone|iPad|iPod|Android|Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+      }
+
+      downloadCouponBtn.addEventListener("click", function () {
+        var rec = state.activeModalRecord;
+        if (!rec || !rec.isWin) return;
+
+        var canvas = buildCouponCanvas(rec);
+        var dataUrl = canvas.toDataURL("image/png");
+        var filename = "阿官餐飲_" + rec.prizeLabel + "_" + rec.invoice + ".png";
+
+        // On mobile (iOS Safari, LINE, FB, IG, Android), try Native Share first, else show long-press <img> modal!
+        if (isMobileOrInAppBrowser()) {
+          if (navigator.canShare && canvas.toBlob) {
+            canvas.toBlob(function (blob) {
+              try {
+                var file = new File([blob], filename, { type: "image/png" });
+                if (navigator.canShare({ files: [file] })) {
+                  navigator.share({ files: [file], title: "阿官國際餐飲集團電子折價券" })
+                    .catch(function () { openLongPressSaveModal(dataUrl); });
+                  return;
+                }
+              } catch (e) { /* fall back */ }
+              openLongPressSaveModal(dataUrl);
+            }, "image/png");
+            return;
+          }
+          openLongPressSaveModal(dataUrl);
+          return;
+        }
+
+        // Desktop direct download
+        var link = document.createElement("a");
+        link.download = filename;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("電子折價券圖片已下載！");
+      });
+
+      function openLongPressSaveModal(dataUrl) {
+        generatedCouponImg.src = dataUrl;
+        imageSaveModal.classList.add("open");
+      }
+
+      closeImageSaveModal.addEventListener("click", function () { imageSaveModal.classList.remove("open"); });
+      closeImageSaveBtn.addEventListener("click", function () { imageSaveModal.classList.remove("open"); });
+      imageSaveModal.addEventListener("click", function (e) { if (e.target === imageSaveModal) imageSaveModal.classList.remove("open"); });
+
+      /* ===========================================================
+       * 13. ADMIN PANEL (PASSWORD GATE + RECORDS + PRIZES + RULES)
+       * =========================================================== */
+      soundToggleBtn.addEventListener("click", function () {
+        state.soundEnabled = !state.soundEnabled;
+        if (state.soundEnabled) unlockAudioSync();
+        soundOnIcon.style.display = state.soundEnabled ? "block" : "none";
+        soundOffIcon.style.display = state.soundEnabled ? "none" : "block";
+        soundLabel.textContent = state.soundEnabled ? "音效開啟" : "靜音模式";
+        showToast(state.soundEnabled ? "已開啟音效" : "已切換為靜音模式");
+      });
+
+      openAdminBtn.addEventListener("click", function () {
+        adminAuthError.textContent = "";
+        adminModal.classList.add("open");
+        if (state.adminPasswordCache) {
+          adminAuthGate.style.display = "none";
+          adminMainPanel.style.display = "block";
+          loadAdminDashboard();
+        } else {
+          adminAuthGate.style.display = "block";
+          adminMainPanel.style.display = "none";
+          adminPasswordInput.value = "";
+          setTimeout(function () { adminPasswordInput.focus(); }, 100);
+        }
+      });
+
+      closeAdminModal.addEventListener("click", function () { adminModal.classList.remove("open"); });
+      adminModal.addEventListener("click", function (e) { if (e.target === adminModal) adminModal.classList.remove("open"); });
+
+      adminPasswordInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") adminLoginBtn.click();
+      });
+
+      adminLoginBtn.addEventListener("click", async function () {
+        var pwd = (adminPasswordInput.value || "").trim();
+        if (!pwd) {
+          adminAuthError.textContent = "請輸入管理密碼";
+          return;
+        }
+        adminAuthError.textContent = "";
+
+        if (isCloudMode()) {
+          adminLoginBtn.disabled = true;
+          adminLoginBtn.innerHTML = '<span class="spinner"></span><span>驗證中⋯</span>';
+          try {
+            var res = await callGasApi({ action: "adminGetData", password: pwd });
+            if (!res.ok) {
+              adminAuthError.textContent = res.error || "密碼錯誤";
+              return;
+            }
+            state.adminPasswordCache = pwd;
+            applyCloudAdminPayload(res);
+            adminAuthGate.style.display = "none";
+            adminMainPanel.style.display = "block";
+          } catch (err) {
+            adminAuthError.textContent = "連線失敗：" + (err.message || "請確認網路");
+          } finally {
+            adminLoginBtn.disabled = false;
+            adminLoginBtn.innerHTML = "<span>驗證並進入後台</span>";
+          }
+        } else {
+          if (pwd !== (state.rules.adminPassword || "akuan888")) {
+            adminAuthError.textContent = "密碼錯誤（本機預設密碼：akuan888）";
+            return;
+          }
+          state.adminPasswordCache = pwd;
+          adminAuthGate.style.display = "none";
+          adminMainPanel.style.display = "block";
+          loadAdminDashboard();
+        }
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+          document.querySelectorAll(".admin-pane").forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+          $(btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      function applyCloudAdminPayload(res) {
+        state.adminPrizes = res.prizes || [];
+        state.prizes = state.adminPrizes.filter(function (p) { return p.enabled !== false; });
+        state.rules = Object.assign({}, state.rules, res.rules || {});
+        state.history = res.history || [];
+        state.stats = res.stats || { totalDraws: 0, totalWins: 0, totalAmount: 0 };
+        rebuildPrizeUI();
+        renderAdminViews();
+      }
+
+      async function loadAdminDashboard() {
+        if (isCloudMode()) {
+          try {
+            var res = await callGasApi({ action: "adminGetData", password: state.adminPasswordCache });
+            if (res.ok) {
+              applyCloudAdminPayload(res);
+            } else if (res.authFailed) {
+              state.adminPasswordCache = "";
+              adminAuthGate.style.display = "block";
+              adminMainPanel.style.display = "none";
+              adminAuthError.textContent = "密碼已變更，請重新輸入";
+            }
+          } catch (err) {
+            showToast("重新整理失敗：" + err.message);
+          }
+        } else {
+          var totalDraws = state.history.length;
+          var totalWins = state.history.filter(function (r) { return r.isWin; }).length;
+          var totalAmount = state.history.reduce(function (s, r) { return s + (r.amount || 0); }, 0);
+          state.stats = { totalDraws: totalDraws, totalWins: totalWins, totalAmount: totalAmount };
+          renderAdminViews();
+        }
+      }
+
+      refreshAdminBtn.addEventListener("click", function () {
+        showToast("正在同步最新資料⋯");
+        loadAdminDashboard();
+      });
+
+      function renderAdminViews() {
+        // 1. Stats
+        var st = state.stats;
+        var winRate = st.totalDraws > 0 ? ((st.totalWins / st.totalDraws) * 100).toFixed(1) + "%" : "0%";
+        statsRow.innerHTML =
+          '<div class="stat-box"><div class="num">' + st.totalDraws + '</div><div class="lbl">總抽獎次數</div></div>' +
+          '<div class="stat-box"><div class="num">' + st.totalWins + '</div><div class="lbl">總中獎筆數</div></div>' +
+          '<div class="stat-box"><div class="num">' + winRate + '</div><div class="lbl">實際中獎率</div></div>' +
+          '<div class="stat-box"><div class="num">$' + st.totalAmount + '</div><div class="lbl">累計發出折價</div></div>';
+
+        // Rule status summary banner
+        var scopeText = state.rules.ruleScope === "phone" ? "依手機號碼個別計算" : "全活動累計";
+        var guarText = state.rules.guaranteedFirstDraws > 0
+          ? ("前 " + state.rules.guaranteedFirstDraws + " 次必中")
+          : "未啟用必中";
+        var capText = state.rules.maxWinsLimit > 0
+          ? ("累計中 " + state.rules.maxWinsLimit + " 次後一律抽不中")
+          : "無中獎上限";
+        var extraStatus = "";
+        if (state.rules.ruleScope === "global") {
+          if (state.rules.maxWinsLimit > 0 && st.totalWins >= state.rules.maxWinsLimit) {
+            extraStatus = " ｜ 目前狀態：已達中獎上限，後續一律銘謝惠顧";
+          } else if (state.rules.guaranteedFirstDraws > 0 && st.totalDraws < state.rules.guaranteedFirstDraws) {
+            extraStatus = " ｜ 目前狀態：必中階段（剩餘 " + (state.rules.guaranteedFirstDraws - st.totalDraws) + " 次必中）";
+          } else {
+            extraStatus = " ｜ 目前狀態：依設定機率抽選中";
+          }
+        }
+        ruleStatusBanner.textContent = "目前規則【" + scopeText + "】：" + guarText + " ／ " + capText + extraStatus;
+
+        // 2. History Table
+        if (state.history.length === 0) {
+          historyTbody.innerHTML = '<tr><td colspan="6" class="empty-state">目前尚無抽獎紀錄</td></tr>';
+        } else {
+          historyTbody.innerHTML = state.history.map(function (r) {
+            return (
+              "<tr>" +
+                "<td>" + escapeHtml(r.time) + "</td>" +
+                '<td style="font-weight:700; color:var(--gold-light);">' + escapeHtml(r.invoice) + "</td>" +
+                "<td>" + escapeHtml(r.phone) + "</td>" +
+                '<td style="color:' + (r.isWin ? "#fae0a2" : "rgba(252,245,231,0.55)") + "; font-weight:" + (r.isWin ? 700 : 400) + ';">' + escapeHtml(r.prizeLabel) + "</td>" +
+                '<td style="font-family:monospace;">' + escapeHtml(r.code || "-") + "</td>" +
+                '<td style="color:var(--cream-muted);">' + escapeHtml(r.ruleNote || "-") + "</td>" +
+              "</tr>"
+            );
+          }).join("");
+        }
+
+        // 3. Prizes Editor
+        renderPrizesEditor();
+
+        // 4. Rules Editor
+        ruleScopeSelect.value = state.rules.ruleScope === "phone" ? "phone" : "global";
+        guaranteedDrawsInput.value = state.rules.guaranteedFirstDraws || 0;
+        maxWinsInput.value = state.rules.maxWinsLimit || 0;
+        allowDuplicateToggle.checked = Boolean(state.rules.allowDuplicate);
+        gasUrlInput.value = state.gasUrl || "";
+        newAdminPwdInput.value = "";
+      }
+
+      function renderPrizesEditor() {
+        prizesEditorList.innerHTML = state.adminPrizes.map(function (p, idx) {
+          return (
+            '<div class="prize-edit-card" data-idx="' + idx + '">' +
+              '<div class="prize-edit-grid">' +
+                '<div><label class="mini-label">獎項名稱</label><input type="text" class="mini-input pe-label" value="' + escapeHtml(p.label) + '" /></div>' +
+                '<div><label class="mini-label">折價金額</label><input type="number" min="0" class="mini-input pe-amount" value="' + (p.amount || 0) + '" /></div>' +
+                '<div><label class="mini-label">機率權重 <span class="pe-pct" style="color:var(--gold-light);"></span></label><input type="number" min="0" class="mini-input pe-weight" value="' + (p.weight || 0) + '" /></div>' +
+                '<div><label class="mini-label">輪盤格數</label><input type="number" min="1" max="4" class="mini-input pe-slots" value="' + (p.wheelSlots || 1) + '" /></div>' +
+                '<div><button type="button" class="del-prize-btn" data-del-idx="' + idx + '">刪除</button></div>' +
+              "</div>" +
+              '<div class="prize-edit-footer">' +
+                "<div>" +
+                  '<label><input type="checkbox" class="pe-iswin" ' + (p.isWin ? "checked" : "") + " />屬於中獎項（取消勾選即為銘謝惠顧）</label>" +
+                  '<label><input type="checkbox" class="pe-enabled" ' + (p.enabled !== false ? "checked" : "") + " />啟用</label>" +
+                "</div>" +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+
+        prizesEditorList.querySelectorAll(".pe-weight, .pe-enabled").forEach(function (el) {
+          el.addEventListener("input", updatePrizeWeightPct);
+          el.addEventListener("change", updatePrizeWeightPct);
+        });
+
+        prizesEditorList.querySelectorAll(".del-prize-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (state.adminPrizes.length <= 2) {
+              showToast("至少需保留 2 個獎項");
+              return;
+            }
+            collectPrizesFromDom();
+            state.adminPrizes.splice(Number(btn.dataset.delIdx), 1);
+            renderPrizesEditor();
+          });
+        });
+
+        updatePrizeWeightPct();
+      }
+
+      function collectPrizesFromDom() {
+        var cards = prizesEditorList.querySelectorAll(".prize-edit-card");
+        var list = [];
+        cards.forEach(function (card, idx) {
+          var existing = state.adminPrizes[idx] || {};
+          list.push({
+            id: existing.id || ("p_" + Date.now() + "_" + idx),
+            label: (card.querySelector(".pe-label").value || "").trim() || ("獎項" + (idx + 1)),
+            amount: Math.max(0, Number(card.querySelector(".pe-amount").value) || 0),
+            weight: Math.max(0, Number(card.querySelector(".pe-weight").value) || 0),
+            wheelSlots: Math.max(1, Math.min(4, Math.floor(Number(card.querySelector(".pe-slots").value) || 1))),
+            isWin: card.querySelector(".pe-iswin").checked,
+            enabled: card.querySelector(".pe-enabled").checked
+          });
+        });
+        state.adminPrizes = list;
+        return list;
+      }
+
+      function updatePrizeWeightPct() {
+        var cards = prizesEditorList.querySelectorAll(".prize-edit-card");
+        var sum = 0;
+        cards.forEach(function (card) {
+          if (card.querySelector(".pe-enabled").checked) {
+            sum += Math.max(0, Number(card.querySelector(".pe-weight").value) || 0);
+          }
+        });
+        weightSumDisplay.textContent = sum > 0 ? ("啟用獎項權重總和：" + sum) : "請至少設定一個權重大於 0 的啟用獎項";
+        cards.forEach(function (card) {
+          var enabled = card.querySelector(".pe-enabled").checked;
+          var w = enabled ? Math.max(0, Number(card.querySelector(".pe-weight").value) || 0) : 0;
+          var pct = sum > 0 ? ((w / sum) * 100).toFixed(1) + "%" : "0%";
+          card.querySelector(".pe-pct").textContent = "(" + pct + ")";
+        });
+      }
+
+      addPrizeBtn.addEventListener("click", function () {
+        collectPrizesFromDom();
+        state.adminPrizes.push({
+          id: "p_" + Date.now(),
+          label: "新折價券",
+          amount: 10,
+          isWin: true,
+          weight: 10,
+          enabled: true,
+          wheelSlots: 1
+        });
+        renderPrizesEditor();
+      });
+
+      resetDefaultPrizesBtn.addEventListener("click", function () {
+        state.adminPrizes = cloneObj(DEFAULT_PRIZES);
+        renderPrizesEditor();
+        showToast("已載入預設 5 獎項，請按「儲存獎項與機率」生效");
+      });
+
+      savePrizesBtn.addEventListener("click", async function () {
+        var list = collectPrizesFromDom();
+        var enabledList = list.filter(function (p) { return p.enabled; });
+        if (enabledList.length === 0) {
+          showToast("至少須啟用 1 個獎項");
+          return;
+        }
+        await persistAdminConfig({ prizes: list }, savePrizesBtn, "儲存獎項與機率");
+      });
+
+      saveRulesBtn.addEventListener("click", async function () {
+        var newGasUrl = (gasUrlInput.value || "").trim();
+        var oldGasUrl = state.gasUrl;
+
+        if (newGasUrl && !/^https:\/\/script\.google\.com\//i.test(newGasUrl)) {
+          showToast("GAS 網址須以 https://script.google.com/ 開頭");
+          return;
+        }
+
+        // Save GAS URL preference locally
+        state.gasUrl = newGasUrl;
+        try {
+          if (newGasUrl) localStorage.setItem(STORAGE_GAS_URL_KEY, newGasUrl);
+          else localStorage.removeItem(STORAGE_GAS_URL_KEY);
+        } catch (e) { /* ignore */ }
+
+        var rulesPayload = {
+          ruleScope: ruleScopeSelect.value === "phone" ? "phone" : "global",
+          guaranteedFirstDraws: Math.max(0, Math.floor(Number(guaranteedDrawsInput.value) || 0)),
+          maxWinsLimit: Math.max(0, Math.floor(Number(maxWinsInput.value) || 0)),
+          allowDuplicate: allowDuplicateToggle.checked,
+          newPassword: (newAdminPwdInput.value || "").trim()
+        };
+
+        // If user just connected a brand-new GAS URL, reload from cloud first
+        if (newGasUrl && newGasUrl !== oldGasUrl) {
+          updateConnIndicator(false, "切換雲端連線中⋯");
+          await syncPublicConfigFromCloud();
+        }
+
+        await persistAdminConfig({ rules: rulesPayload }, saveRulesBtn, "儲存規則與設定");
+      });
+
+      async function persistAdminConfig(patch, btnEl, defaultBtnText) {
+        if (isCloudMode()) {
+          btnEl.disabled = true;
+          btnEl.innerHTML = '<span class="spinner"></span><span>同步試算表中⋯</span>';
+          try {
+            var res = await callGasApi({
+              action: "adminSaveConfig",
+              password: state.adminPasswordCache,
+              prizes: patch.prizes,
+              rules: patch.rules
+            });
+            if (!res.ok) {
+              showToast(res.error || "儲存失敗");
+              return;
+            }
+            if (patch.rules && patch.rules.newPassword) {
+              state.adminPasswordCache = patch.rules.newPassword;
+            }
+            if (res.publicConfig && res.publicConfig.prizes) {
+              state.prizes = res.publicConfig.prizes;
+            }
+            if (patch.rules) {
+              state.rules = Object.assign({}, state.rules, patch.rules);
+            }
+            rebuildPrizeUI();
+            await loadAdminDashboard();
+            showToast("設定已同步儲存至 Google 試算表！");
+          } catch (err) {
+            showToast("儲存失敗：" + (err.message || "網路異常"));
+          } finally {
+            btnEl.disabled = false;
+            btnEl.innerHTML = "<span>" + defaultBtnText + "</span>";
+          }
+        } else {
+          if (patch.prizes) {
+            state.adminPrizes = patch.prizes;
+            state.prizes = patch.prizes.filter(function (p) { return p.enabled !== false; });
+          }
+          if (patch.rules) {
+            state.rules.ruleScope = patch.rules.ruleScope;
+            state.rules.guaranteedFirstDraws = patch.rules.guaranteedFirstDraws;
+            state.rules.maxWinsLimit = patch.rules.maxWinsLimit;
+            state.rules.allowDuplicate = patch.rules.allowDuplicate;
+            if (patch.rules.newPassword) {
+              state.rules.adminPassword = patch.rules.newPassword;
+              state.adminPasswordCache = patch.rules.newPassword;
+            }
+          }
+          saveLocalConfig();
+          rebuildPrizeUI();
+          renderAdminViews();
+          updateConnIndicator(false);
+          showToast("本機設定已儲存！");
+        }
+      }
+
+      testGasUrlBtn.addEventListener("click", async function () {
+        var url = (gasUrlInput.value || "").trim();
+        if (!/^https:\/\/script\.google\.com\//i.test(url)) {
+          showToast("請貼上正確的 Google Apps Script 網址");
+          return;
+        }
+        testGasUrlBtn.disabled = true;
+        testGasUrlBtn.textContent = "連線測試中⋯";
+        try {
+          var res = await callGasApi({ action: "getConfig" }, url);
+          if (res && res.ok) {
+            showToast("連線成功！共讀取到 " + (res.prizes ? res.prizes.length : 0) + " 個啟用獎項");
+          } else {
+            showToast("連線失敗：" + (res && res.error ? res.error : "未知錯誤"));
+          }
+        } catch (err) {
+          showToast("無法連線：" + err.message);
+        } finally {
+          testGasUrlBtn.disabled = false;
+          testGasUrlBtn.textContent = "測試 Google 試算表連線";
+        }
+      });
+
+      clearHistoryBtn.addEventListener("click", async function () {
+        if (!confirm("確定要清除所有抽獎紀錄嗎？（此動作會同時重置必中與上限計數，且無法復原）")) return;
+        if (isCloudMode()) {
+          try {
+            var res = await callGasApi({ action: "adminClearHistory", password: state.adminPasswordCache });
+            if (!res.ok) { showToast(res.error || "清除失敗"); return; }
+            await loadAdminDashboard();
+            showToast("已清除 Google 試算表抽獎紀錄");
+          } catch (err) {
+            showToast("清除失敗：" + err.message);
+          }
+        } else {
+          state.history = [];
+          saveLocalHistory();
+          loadAdminDashboard();
+          showToast("已清除本機抽獎紀錄");
+        }
+      });
+
+      exportCsvBtn.addEventListener("click", function () {
+        if (state.history.length === 0) {
+          showToast("目前沒有紀錄可匯出");
+          return;
+        }
+        var headers = ["抽獎時間", "發票號碼", "手機號碼", "獎項結果", "折價金額", "核銷序號", "觸發規則"];
+        var rows = state.history.map(function (r) {
+          return [r.time, r.invoice, r.phone, r.prizeLabel, r.amount || 0, r.code || "-", r.ruleNote || "-"];
+        });
+        var csv = "\uFEFF" + [headers].concat(rows).map(function (row) {
+          return row.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(",");
+        }).join("\r\n");
+
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "阿官餐飲抽獎紀錄_" + new Date().toISOString().slice(0, 10) + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("CSV 報表已下載！");
+      });
+
+      /* ===========================================================
+       * 14. CONFETTI & AMBIENT PARTICLES
+       * =========================================================== */
+      var confettiCanvas = $("confettiCanvas");
+      var cCtx = confettiCanvas.getContext("2d");
+      var ambientCanvas = $("ambientCanvas");
+      var aCtx = ambientCanvas.getContext("2d");
+      var confettiPieces = [];
+      var confettiRunning = false;
+
+      function resizeOverlayCanvases() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+        ambientCanvas.width = window.innerWidth;
+        ambientCanvas.height = window.innerHeight;
+      }
+
+      function launchConfetti(count) {
+        var colors = ["#fae0a2", "#dfb365", "#e53935", "#fff5dc", "#ff9e80", "#f4b942"];
+        for (var i = 0; i < count; i++) {
+          var angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
+          var speed = 7 + Math.random() * 11;
+          confettiPieces.push({
+            x: window.innerWidth * (0.25 + Math.random() * 0.5),
+            y: window.innerHeight * 0.45,
+            vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 4,
+            vy: Math.sin(angle) * speed - Math.random() * 4,
+            size: 6 + Math.random() * 6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.22,
+            life: 1,
+            decay: 0.009 + Math.random() * 0.008
+          });
+        }
+        if (!confettiRunning) {
+          confettiRunning = true;
+          requestAnimationFrame(stepConfetti);
+        }
+      }
+
+      function stepConfetti() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces = confettiPieces.filter(function (p) { return p.life > 0 && p.y < confettiCanvas.height + 40; });
+        for (var i = 0; i < confettiPieces.length; i++) {
+          var p = confettiPieces[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.vx *= 0.99;
+          p.rot += p.vrot;
+          p.life -= p.decay;
+
+          cCtx.save();
+          cCtx.globalAlpha = Math.max(0, p.life);
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.size / 2, -p.size * 0.32, p.size, p.size * 0.64);
+          cCtx.restore();
+        }
+        if (confettiPieces.length > 0) requestAnimationFrame(stepConfetti);
+        else { confettiRunning = false; cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
+      }
+
+      var motes = [];
+      for (var m = 0; m < 22; m++) {
+        motes.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: 1 + Math.random() * 2,
+          vy: -0.16 - Math.random() * 0.3,
+          vx: (Math.random() - 0.5) * 0.18,
+          alpha: 0.14 + Math.random() * 0.32,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      function animateAmbient(t) {
+        aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+        for (var i = 0; i < motes.length; i++) {
+          var pt = motes[i];
+          pt.x += pt.vx + Math.sin(t * 0.0008 + pt.phase) * 0.14;
+          pt.y += pt.vy;
+          if (pt.y < -10) {
+            pt.y = ambientCanvas.height + 10;
+            pt.x = Math.random() * ambientCanvas.width;
+          }
+          var twinkle = pt.alpha * (0.65 + 0.35 * Math.sin(t * 0.002 + pt.phase));
+          aCtx.beginPath();
+          aCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          aCtx.fillStyle = "rgba(246, 215, 145, " + twinkle.toFixed(3) + ")";
+          aCtx.fill();
+        }
+        requestAnimationFrame(animateAmbient);
+      }
+
+      /* ===========================================================
+       * 15. INIT
+       * =========================================================== */
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          resultModal.classList.remove("open");
+          imageSaveModal.classList.remove("open");
+          adminModal.classList.remove("open");
+        }
+      });
+
+      window.addEventListener("resize", function () {
+        resizeOverlayCanvases();
+        if (wheelScreen.classList.contains("active")) {
+          resizeWheelCanvas();
+          drawWheel();
+        }
+      });
+
+      resizeOverlayCanvases();
+      rebuildPrizeUI();
+      requestAnimationFrame(animateAmbient);
+      syncPublicConfigFromCloud();
+    })();
+  </script>
+</body>
+</html>
