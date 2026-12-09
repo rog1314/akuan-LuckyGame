@@ -1288,6 +1288,105 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Fullscreen Initial Loading Overlay (while connecting to Google Sheets) */
+    .boot-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(168, 28, 34, 0.36) 0%, transparent 62%),
+        linear-gradient(160deg, #210d0e 0%, #150809 55%, #1d0b0d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .boot-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-orb {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(223, 179, 101, 0.16);
+      border-top-color: #fae0a2;
+      border-right-color: #dfb365;
+      animation: spin 1.05s cubic-bezier(0.55, 0.2, 0.45, 0.8) infinite;
+    }
+
+    .loader-ring-inner {
+      position: absolute;
+      inset: 11px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(200, 37, 43, 0.18);
+      border-bottom-color: #e53935;
+      border-left-color: #f4cc70;
+      animation: spinReverse 1.5s linear infinite;
+    }
+
+    .loader-core-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff6dc 0%, #dfb365 70%);
+      box-shadow: 0 0 16px rgba(250, 224, 162, 0.85);
+      animation: pulseCore 1.4s ease-in-out infinite;
+    }
+
+    .loader-brand {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .loader-text {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.12em;
+    }
+
+    .loader-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--cream-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .loader-retry-wrap {
+      display: none;
+      margin-top: 20px;
+    }
+
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes pulseCore {
+      0%, 100% { transform: scale(0.85); opacity: 0.7; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
     @keyframes fadeDown {
       from { opacity: 0; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -1334,6 +1433,21 @@
   <div class="bg-pattern" aria-hidden="true"></div>
   <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Initial Connection Loading Overlay -->
+  <div class="boot-loader" id="bootLoader" role="status" aria-live="polite">
+    <div class="loader-orb" id="loaderOrb" aria-hidden="true">
+      <div class="loader-ring-outer"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-core-dot"></div>
+    </div>
+    <div class="loader-brand">阿官國際餐飲集團</div>
+    <div class="loader-text" id="loaderText">活動連線載入中⋯</div>
+    <div class="loader-sub" id="loaderSub">正在同步最新抽獎資訊，請稍候</div>
+    <div class="loader-retry-wrap" id="loaderRetryWrap">
+      <button type="button" class="btn-primary btn-gold" id="loaderRetryBtn" style="width:auto; padding:11px 26px; font-size:15px;">重新連線</button>
+    </div>
+  </div>
 
   <!-- Top Utility Bar: Pure Status Color Dot + My Wins + Sound Toggle -->
   <div class="top-bar">
@@ -1687,6 +1801,12 @@
 
       var connDot = $("connDot");
       var connDotWrap = $("connDotWrap");
+      var bootLoader = $("bootLoader");
+      var loaderOrb = $("loaderOrb");
+      var loaderText = $("loaderText");
+      var loaderSub = $("loaderSub");
+      var loaderRetryWrap = $("loaderRetryWrap");
+      var loaderRetryBtn = $("loaderRetryBtn");
       var myWinsTopBtn = $("myWinsTopBtn");
       var myWinsCountBadge = $("myWinsCountBadge");
       var stepIndicator = $("stepIndicator");
@@ -1811,6 +1931,14 @@
         });
       }
 
+      function clearBrowserWinsCache() {
+        state.myWins = [];
+        lastFetchedPhone = "";
+        try { localStorage.removeItem(STORAGE_CACHED_WINS_KEY); } catch (e) { /* ignore */ }
+        myWinsModal.classList.remove("open");
+        renderMyWinsUI();
+      }
+
       function applyCampaignStatusView(status, startDate, endDate) {
         state.campaignStatus = status || "active";
         state.startDate = startDate || "";
@@ -1820,7 +1948,13 @@
           stepIndicator.style.display = "none";
           entryScreen.classList.remove("active");
           wheelScreen.classList.remove("active");
+          resultModal.classList.remove("open");
           statusScreen.classList.add("active");
+
+          // 活動到期結束後清除客人瀏覽器的中獎紀錄
+          if (state.campaignStatus === "ended") {
+            clearBrowserWinsCache();
+          }
 
           var periodStr = "";
           if (state.startDate && state.endDate) {
@@ -1855,8 +1989,24 @@
         }
       }
 
+      function hideBootLoader() {
+        bootLoader.classList.add("hidden");
+      }
+
+      function showBootLoaderError(msg) {
+        loaderOrb.style.opacity = "0.35";
+        loaderText.textContent = "無法連線至活動伺服器";
+        loaderSub.textContent = msg || "請確認手機網路連線正常後再試一次";
+        loaderRetryWrap.style.display = "block";
+      }
+
       async function syncPublicConfig() {
         setConnStatus("connecting");
+        loaderOrb.style.opacity = "1";
+        loaderText.textContent = "活動連線載入中⋯";
+        loaderSub.textContent = "正在同步最新抽獎資訊，請稍候";
+        loaderRetryWrap.style.display = "none";
+
         try {
           var res = await callGasApi({ action: "getConfig" });
           if (res && res.ok) {
@@ -1866,13 +2016,31 @@
             setConnStatus("connected");
             rebuildWheelConfig();
             applyCampaignStatusView(res.campaignStatus, res.startDate, res.endDate);
+
+            // 活動進行中才載入已記住的電話與個人中獎紀錄；已結束則清除瀏覽器中獎紀錄
+            if (state.campaignStatus === "ended") {
+              clearBrowserWinsCache();
+            } else {
+              var rememberedPhone = getSavedPhone();
+              if (rememberedPhone) {
+                phoneInput.value = rememberedPhone;
+                state.myWins = loadCachedWinsForPhone(rememberedPhone);
+                renderMyWinsUI();
+                fetchMyWinsForPhone(rememberedPhone, true);
+              }
+            }
+            hideBootLoader();
           } else {
             setConnStatus("error");
+            showBootLoaderError(res && res.error ? res.error : "系統回應異常");
           }
         } catch (err) {
           setConnStatus("error");
+          showBootLoaderError(err && err.message ? err.message : "網路連線逾時");
         }
       }
+
+      loaderRetryBtn.addEventListener("click", syncPublicConfig);
 
       /* ===========================================================
        * 1B. SAVED PHONE & PERSONAL WINNING RECORDS
@@ -1910,7 +2078,7 @@
       }
 
       function renderMyWinsUI() {
-        var wins = state.myWins || [];
+        var wins = (state.campaignStatus === "ended") ? [] : (state.myWins || []);
         var count = wins.length;
 
         if (count > 0) {
@@ -2870,16 +3038,6 @@
       resizeOverlayCanvases();
       rebuildWheelConfig();
       requestAnimationFrame(animateAmbient);
-
-      // Auto-fill remembered phone number & load personal winning history
-      var rememberedPhone = getSavedPhone();
-      if (rememberedPhone) {
-        phoneInput.value = rememberedPhone;
-        state.myWins = loadCachedWinsForPhone(rememberedPhone);
-        renderMyWinsUI();
-        fetchMyWinsForPhone(rememberedPhone, true);
-      }
-
       syncPublicConfig();
     })();
   </script>
