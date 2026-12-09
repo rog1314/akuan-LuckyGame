@@ -490,6 +490,19 @@
       box-shadow: 0 10px 22px rgba(213, 161, 71, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
 
+    .btn-line {
+      background: linear-gradient(135deg, #07d45c 0%, #06c755 55%, #04a546 100%);
+      color: #ffffff;
+      border-color: rgba(190, 255, 215, 0.65);
+      box-shadow: 0 10px 24px rgba(6, 199, 85, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+    }
+
+    .btn-line:hover {
+      filter: brightness(1.05);
+    }
+
     .btn-secondary {
       padding: 11px 18px;
       border-radius: var(--radius-md);
@@ -1031,14 +1044,6 @@
       margin-top: 9px;
     }
 
-    .save-img-preview {
-      width: 100%;
-      border-radius: 12px;
-      border: 1px solid var(--gold);
-      margin: 10px 0;
-      display: block;
-    }
-
     .toast {
       position: fixed;
       bottom: max(18px, env(safe-area-inset-bottom));
@@ -1335,7 +1340,7 @@
           </div>
           <div>
             使用說明
-            <strong>結帳出示核銷</strong>
+            <strong>LINE 領取使用</strong>
           </div>
         </div>
         <div class="coupon-code-pill" id="couponCode">AK-100-X8K2M</div>
@@ -1344,26 +1349,15 @@
       <div class="thanks-illustration" id="thanksBox" style="display:none;" aria-hidden="true">🍲</div>
 
       <div class="modal-actions">
-        <button type="button" class="btn-primary btn-gold" id="downloadCouponBtn">
-          <span>儲存電子折價券圖片</span>
-        </button>
+        <a id="claimLineBtn" class="btn-primary btn-line" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3C6.48 3 2 6.58 2 11c0 2.54 1.48 4.8 3.78 6.27-.16.58-.6 2.1-.69 2.43-.11.4.15.4.31.29.13-.09 2.04-1.38 2.86-1.94.88.24 1.81.37 2.74.37 5.52 0 10-3.58 10-8s-4.48-7.42-10-7.42z"/>
+          </svg>
+          <span>前往 LINE 領取優惠券</span>
+        </a>
         <button type="button" class="btn-secondary" id="nextCustomerBtn">
           <span>下一位貴賓抽獎</span>
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MOBILE LONG-PRESS IMAGE SAVE MODAL (LINE / iOS Safari 100% compatible) -->
-  <div class="modal-backdrop" id="imageSaveModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <button type="button" class="modal-close" id="closeImageSaveModal" aria-label="關閉">×</button>
-      <div class="result-badge">保存折價券</div>
-      <h3 style="font-family:var(--font-serif); color:var(--gold-light); font-size:18px; margin-bottom:5px;">長按下方圖片即可儲存至相簿</h3>
-      <p style="font-size:12px; color:var(--cream-muted);">適用 iPhone Safari、Android、LINE / FB 內建瀏覽器</p>
-      <img id="generatedCouponImg" class="save-img-preview" alt="阿官國際餐飲集團電子折價券" />
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="closeImageSaveBtn">完成返回</button>
       </div>
     </div>
   </div>
@@ -1450,13 +1444,8 @@
       var couponTime = $("couponTime");
       var couponCode = $("couponCode");
       var thanksBox = $("thanksBox");
-      var downloadCouponBtn = $("downloadCouponBtn");
+      var claimLineBtn = $("claimLineBtn");
       var nextCustomerBtn = $("nextCustomerBtn");
-
-      var imageSaveModal = $("imageSaveModal");
-      var closeImageSaveModal = $("closeImageSaveModal");
-      var closeImageSaveBtn = $("closeImageSaveBtn");
-      var generatedCouponImg = $("generatedCouponImg");
 
       var soundToggleBtn = $("soundToggleBtn");
       var soundOnIcon = $("soundOnIcon");
@@ -2182,18 +2171,20 @@
       bigSpinBtn.addEventListener("click", triggerSpin);
 
       /* ===========================================================
-       * 8. RESULT MODAL & UNIVERSAL MOBILE COUPON SAVING
+       * 8. RESULT MODAL & LINE COUPON CLAIM LINK
        * =========================================================== */
+      function isValidClaimUrl(url) {
+        return /^(https?:\/\/|line:\/\/)/i.test(String(url || "").trim());
+      }
+
       function showResultModal(record, withEffects) {
         state.activeModalRecord = record;
         resultBadge.textContent = record.isWin ? (record.amount >= 100 ? "恭喜獲得頭獎" : "恭喜中獎") : "感謝光臨";
 
         if (record.isWin) {
           resultTitle.textContent = "獲得 " + record.prizeLabel;
-          resultDesc.textContent = "感謝您蒞臨阿官國際餐飲集團！請保存下方電子折價券，於下次消費結帳時出示給門市人員核銷。";
           couponTicket.style.display = "block";
           thanksBox.style.display = "none";
-          downloadCouponBtn.style.display = "inline-flex";
 
           couponAmount.innerHTML = record.amount > 0
             ? ("NT$ " + escapeHtml(record.amount) + "<span>元</span>")
@@ -2202,6 +2193,17 @@
           couponPhone.textContent = maskPhone(record.phone);
           couponTime.textContent = record.time;
           couponCode.textContent = record.code;
+
+          var claimUrl = String(record.claimUrl || "").trim();
+          if (isValidClaimUrl(claimUrl)) {
+            resultDesc.textContent = "感謝您蒞臨阿官國際餐飲集團！請點擊下方按鈕前往 LINE 領取您的專屬優惠券。";
+            claimLineBtn.href = claimUrl;
+            claimLineBtn.style.display = "inline-flex";
+          } else {
+            resultDesc.textContent = "感謝您蒞臨阿官國際餐飲集團！請向現場門市人員出示本中獎畫面領取優惠。";
+            claimLineBtn.removeAttribute("href");
+            claimLineBtn.style.display = "none";
+          }
 
           if (withEffects) {
             playWinFanfare(record.amount >= 100);
@@ -2212,7 +2214,8 @@
           resultDesc.textContent = "感謝您對阿官國際餐飲集團的支持，期待下次再次為您奉上暖心佳餚！";
           couponTicket.style.display = "none";
           thanksBox.style.display = "flex";
-          downloadCouponBtn.style.display = "none";
+          claimLineBtn.removeAttribute("href");
+          claimLineBtn.style.display = "none";
           if (withEffects) playSoftThanksTone();
         }
 
@@ -2226,145 +2229,6 @@
         resultModal.classList.remove("open");
         returnToEntry(true);
       });
-
-      function buildCouponCanvas(rec) {
-        var c = document.createElement("canvas");
-        c.width = 960;
-        c.height = 560;
-        var ctx = c.getContext("2d");
-
-        var bgGrad = ctx.createLinearGradient(0, 0, 960, 560);
-        bgGrad.addColorStop(0, "#3b1214");
-        bgGrad.addColorStop(1, "#1e090a");
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, 960, 560);
-
-        roundRect(ctx, 44, 44, 872, 472, 24);
-        var cardGrad = ctx.createLinearGradient(44, 44, 916, 516);
-        cardGrad.addColorStop(0, "#fffbf2");
-        cardGrad.addColorStop(1, "#f3e1bc");
-        ctx.fillStyle = cardGrad;
-        ctx.fill();
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = "#d5a147";
-        ctx.stroke();
-
-        roundRect(ctx, 58, 58, 844, 444, 16);
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = "rgba(158, 27, 31, 0.28)";
-        ctx.stroke();
-
-        ctx.fillStyle = "#9e1b1f";
-        ctx.fillRect(58, 58, 844, 78);
-        ctx.fillStyle = "#fae0a2";
-        ctx.font = '700 28px "Noto Serif TC", "Microsoft JhengHei", serif';
-        ctx.textAlign = "center";
-        ctx.fillText("阿官國際餐飲集團｜消費抽獎電子折價券", 480, 108);
-
-        ctx.fillStyle = "#9e1b1f";
-        ctx.font = '900 90px "Noto Serif TC", "Microsoft JhengHei", serif';
-        var bigText = rec.amount > 0 ? ("NT$ " + rec.amount + " 元") : rec.prizeLabel;
-        ctx.fillText(bigText, 480, 246);
-
-        ctx.fillStyle = "#7a4d2c";
-        ctx.font = '600 22px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
-        ctx.fillText("結帳出示本電子折價券即可核銷使用", 480, 294);
-
-        ctx.save();
-        ctx.setLineDash([10, 8]);
-        ctx.strokeStyle = "rgba(158, 27, 31, 0.35)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(92, 330);
-        ctx.lineTo(868, 330);
-        ctx.stroke();
-        ctx.restore();
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#6c4838";
-        ctx.font = '500 20px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
-        ctx.fillText("發票號碼：" + rec.invoice, 104, 382);
-        ctx.fillText("登記手機：" + maskPhone(rec.phone), 104, 422);
-        ctx.fillText("開立時間：" + rec.time, 104, 462);
-
-        roundRect(ctx, 540, 362, 320, 108, 14);
-        ctx.fillStyle = "rgba(158, 27, 31, 0.09)";
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "rgba(158, 27, 31, 0.35)";
-        ctx.stroke();
-
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#7a4d2c";
-        ctx.font = '600 18px "Noto Sans TC", sans-serif';
-        ctx.fillText("專屬核銷序號", 700, 398);
-
-        ctx.fillStyle = "#8d1a1f";
-        ctx.font = "700 28px Consolas, Menlo, monospace";
-        ctx.fillText(rec.code, 700, 444);
-
-        return c;
-      }
-
-      function roundRect(ctx, x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
-      }
-
-      function isMobileOrInAppBrowser() {
-        var ua = navigator.userAgent || "";
-        return /iPhone|iPad|iPod|Android|Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
-      }
-
-      downloadCouponBtn.addEventListener("click", function () {
-        var rec = state.activeModalRecord;
-        if (!rec || !rec.isWin) return;
-
-        var canvas = buildCouponCanvas(rec);
-        var dataUrl = canvas.toDataURL("image/png");
-        var filename = "阿官餐飲_" + rec.prizeLabel + "_" + rec.invoice + ".png";
-
-        if (isMobileOrInAppBrowser()) {
-          if (navigator.canShare && canvas.toBlob) {
-            canvas.toBlob(function (blob) {
-              try {
-                var file = new File([blob], filename, { type: "image/png" });
-                if (navigator.canShare({ files: [file] })) {
-                  navigator.share({ files: [file], title: "阿官國際餐飲集團電子折價券" })
-                    .catch(function () { openLongPressSaveModal(dataUrl); });
-                  return;
-                }
-              } catch (e) { /* fall back */ }
-              openLongPressSaveModal(dataUrl);
-            }, "image/png");
-            return;
-          }
-          openLongPressSaveModal(dataUrl);
-          return;
-        }
-
-        var link = document.createElement("a");
-        link.download = filename;
-        link.href = dataUrl;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        showToast("電子折價券圖片已下載！");
-      });
-
-      function openLongPressSaveModal(dataUrl) {
-        generatedCouponImg.src = dataUrl;
-        imageSaveModal.classList.add("open");
-      }
-
-      closeImageSaveModal.addEventListener("click", function () { imageSaveModal.classList.remove("open"); });
-      closeImageSaveBtn.addEventListener("click", function () { imageSaveModal.classList.remove("open"); });
-      imageSaveModal.addEventListener("click", function (e) { if (e.target === imageSaveModal) imageSaveModal.classList.remove("open"); });
 
       soundToggleBtn.addEventListener("click", function () {
         state.soundEnabled = !state.soundEnabled;
@@ -2478,7 +2342,6 @@
       window.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
           resultModal.classList.remove("open");
-          imageSaveModal.classList.remove("open");
         }
       });
 
